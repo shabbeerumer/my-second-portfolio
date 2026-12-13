@@ -4,10 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0b0f19">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Umer Shabbeer - Portfolio</title>
+    <meta name="description" content="Full-Stack Web &amp; Cross-Platform Mobile App Developer with 5+ years experience across Flutter, Dart, PHP, Laravel, JavaScript, MySQL, and Firebase. Founder at Code With Us.">
+    <meta name="keywords" content="Umer Shabbeer, Full Stack Developer, Flutter Developer, Mobile App Developer, Laravel, PHP, Code With Us, REST API, Web Architecture">
+    <meta property="og:title" content="Umer Shabbeer | Full-Stack Web &amp; Cross-Platform Mobile App Developer">
+    <meta property="og:description" content="Building high-performance web applications, scalable REST APIs, and production-ready mobile apps that convert visitors into revenue.">
+    <meta property="og:image" content="images/profile.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Umer Shabbeer | Full-Stack Web &amp; Mobile Developer">
+    <meta name="twitter:description" content="Building high-performance web applications, scalable REST APIs, and production-ready mobile apps.">
+    <meta name="twitter:image" content="images/profile.jpg">
+    <title>Umer Shabbeer | Full-Stack Web &amp; Cross-Platform Mobile App Developer</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
@@ -20,316 +30,173 @@
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">Umer Shabbeer</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <!-- Sticky Modern Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top modern-navbar">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand d-flex align-items-center" href="#home">
+                <span class="brand-name">Umer Shabbeer</span>
+                <span class="brand-sep d-none d-sm-inline mx-2">|</span>
+                <span class="brand-badge d-none d-sm-inline-block">AGENCY &amp; DEV</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
+                <div class="nav-actions d-flex align-items-center">
+                    <a href="#contact" class="btn btn-hire-me">
+                        <i class="fas fa-sparkles me-1"></i>
+                        <span>Hire Me</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section (Two-Column Layout) -->
     <section id="home" class="hero-section">
         <div class="hero-particles" id="particles-js"></div>
         <div class="hero-shape"></div>
-        <div class="container h-100">
-            <div class="row h-100 align-items-center">
-                <div class="col-lg-6 hero-content">
-                    <div class="hero-subtitle reveal">
-                        <span class="line"></span>
-                        <span class="subtitle">Welcome to my portfolio</span>
+        <div class="container-fluid px-lg-5 position-relative" style="z-index: 2;">
+            <div class="row align-items-center gy-5">
+                <!-- Left Column: Copy & Dual CTAs -->
+                <div class="col-lg-7 hero-content">
+                    <div class="hero-status-pill reveal">
+                        <span class="status-indicator-dot"></span>
+                        <span>Available for Contract &amp; Agency Projects</span>
                     </div>
+
                     <h1 class="hero-title reveal">
-                        Hi, I'm <span class="highlight">Umer Shabbeer</span>
-                        <span class="typed-text"></span>
+                        Full-Stack Web &amp; <span class="highlight">Cross-Platform</span> Mobile App Developer
                     </h1>
+
+                    <div class="hero-dynamic-text reveal">
+                        <span class="text-prefix">&gt; </span><span class="typed-text"></span>
+                    </div>
+
                     <p class="hero-description reveal">
-                        A passionate Full Stack Developer crafting beautiful web experiences with modern technologies.
+                        Building high-performance web applications, scalable REST APIs, and production-ready mobile apps that convert visitors into revenue.
                     </p>
+
                     <div class="hero-buttons reveal">
-                        <a href="#projects" class="btn btn-primary btn-lg">
-                            <span>View My Work</span>
-                            <i class="fas fa-arrow-right"></i>
+                        <a href="#projects" class="btn btn-primary btn-lg hero-btn-primary">
+                            <i class="fas fa-layer-group me-2"></i>
+                            <span>View Projects</span>
                         </a>
-                        <a href="#contact" class="btn btn-outline-light btn-lg">
-                            <span>Get In Touch</span>
-                            <i class="fas fa-envelope"></i>
+                        <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-whatsapp btn-lg hero-btn-whatsapp">
+                            <i class="fab fa-whatsapp me-2"></i>
+                            <span>Chat on WhatsApp</span>
                         </a>
                     </div>
-                    <div class="hero-scroll reveal">
+
+                    <div class="hero-scroll reveal d-none d-lg-flex">
                         <div class="scroll-indicator">
                             <span class="mouse">
                                 <span class="wheel"></span>
                             </span>
                         </div>
-                        <span class="scroll-text">Scroll Down</span>
+                        <span class="scroll-text">Explore Solutions</span>
                     </div>
                 </div>
-                <div class="col-lg-6 hero-image reveal">
-                    <div class="hero-blob">
-                        <div class="profile-container">
-                            <div class="profile-frame">
-                                <div class="profile-image">
-                                    <img src="images/profile.jpg" alt="Umer Shabbeer">
-                                </div>
-                            </div>
-                        </div>
-                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                            <path fill="rgba(255, 255, 255, 0.1)"
-                                d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.5,90,-16.3,88.5,-1.5C87,13.3,81.4,26.7,73.6,38.3C65.8,49.9,55.7,59.7,43.2,67.1C30.7,74.5,15.3,79.5,0.6,78.5C-14.2,77.5,-28.4,70.5,-41.6,62.4C-54.8,54.3,-67,45.1,-75.2,32.6C-83.4,20,-87.6,4.1,-86.4,-11.2C-85.2,-26.5,-78.5,-41.2,-67.9,-50.8C-57.3,-60.4,-42.7,-64.8,-29.7,-72.6C-16.7,-80.4,-5.2,-91.5,5.4,-90.1C16,-88.7,30.6,-83.7,44.7,-76.4Z"
-                                transform="translate(100 100)" />
-                        </svg>
-                    </div>
-                    <div class="floating-card card-1">
-                        <i class="fab fa-html5"></i>
-                        <span>HTML5</span>
-                    </div>
-                    <div class="floating-card card-2">
-                        <i class="fab fa-css3-alt"></i>
-                        <span>CSS3</span>
-                    </div>
-                    <div class="floating-card card-3">
-                        <i class="fab fa-js"></i>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="floating-card card-4">
-                        <i class="fab fa-php"></i>
-                        <span>PHP</span>
-                    </div>
-                    <div class="floating-card card-5">
-                        <i class="fab fa-laravel"></i>
-                        <span>Laravel</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="section-padding">
-        <div class="container">
-            <h2 class="section-title" data-text="About Me">About Me</h2>
-            <div class="row align-items-center">
-                <div class="col-lg-6 about-content reveal">
-                    <div class="about-card">
-                        <div class="about-header">
-                            <span class="about-emoji">👋</span>
-                            <h3>Who Am I?</h3>
-                        </div>
-                        <p class="lead">I am a passionate Full Stack Developer currently pursuing BSc Engineering (Part
-                            1).
-                            With a strong foundation in both front-end and back-end development, I strive to create
-                            efficient and
-                            user-friendly web applications.</p>
-                        <div class="about-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-code"></i>
-                                <div class="stat-info">
-                                    <h4>15+ Projects</h4>
-                                    <p>Completed</p>
+                <!-- Right Column: Interactive Floating Tech Badge Grid -->
+                <div class="col-lg-5 hero-visual-col reveal">
+                    <div class="hero-tech-grid-wrapper">
+                        <div class="hero-glow-backdrop"></div>
+                        <div class="hero-profile-card">
+                            <div class="profile-card-inner">
+                                <div class="profile-img-box">
+                                    <img src="images/Umer profile.png" alt="Umer Shabbeer - Lead Full-Stack &amp; Mobile Developer">
                                 </div>
-                            </div>
-                            <div class="stat-item">
-                                <i class="fas fa-clock"></i>
-                                <div class="stat-info">
-                                    <h4>500+ Hours</h4>
-                                    <p>Of Coding</p>
+                                <div class="profile-card-footer">
+                                    <div class="founder-info">
+                                        <h4>Umer Shabbeer</h4>
+                                        <p><i class="fas fa-code-branch text-info me-1"></i> Founder @ Code With Us</p>
+                                    </div>
+                                    <span class="verified-pill"><i class="fas fa-check-circle"></i> Available</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="about-actions">
-                            <a href="#contact" class="btn btn-primary">
-                                <i class="fas fa-paper-plane"></i>
-                                <span>Contact Me</span>
-                            </a>
-                            <a href="#" class="btn btn-outline-primary">
-                                <i class="fas fa-download"></i>
-                                <span>Download CV</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 about-timeline reveal">
-                    <div class="timeline-wrapper">
-                        <div class="timeline-item">
-                            <div class="timeline-icon">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="date">2025 - Present</span>
-                                <h4>BSc Engineering (Part 1)</h4>
-                                <p>Currently pursuing my degree with a focus on software engineering</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-icon">
-                                <i class="fas fa-certificate"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="date">2024</span>
-                                <h4>Full Stack Developer Course</h4>
-                                <p>4-month intensive training at Promotezz International</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-icon">
-                                <i class="fas fa-briefcase"></i>
-                            </div>
-                            <div class="timeline-content">
-                                <span class="date">2025 - Present</span>
-                                <h4>Software Development Intern</h4>
-                                <p>Currently working at Promotezz International Software House</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title" data-text="My Skills">My Skills</h2>
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card reveal">
-                        <div class="skill-icon">
-                            <i class="fas fa-laptop-code"></i>
+                        <!-- Floating Interactive Badges -->
+                        <div class="floating-tech-badge badge-flutter" data-tech="Flutter">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Flutter &amp; Dart</span>
                         </div>
-                        <h3>Frontend Development</h3>
-                        <div class="skill-progress">
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>HTML5</span>
-                                    <span>90%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>CSS3</span>
-                                    <span>85%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>JavaScript</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>Bootstrap</span>
-                                    <span>85%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
+                        <div class="floating-tech-badge badge-laravel" data-tech="Laravel">
+                            <i class="fab fa-laravel"></i>
+                            <span>Laravel PHP</span>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card reveal">
-                        <div class="skill-icon">
-                            <i class="fas fa-server"></i>
+                        <div class="floating-tech-badge badge-js" data-tech="JavaScript">
+                            <i class="fab fa-js"></i>
+                            <span>JavaScript ES6+</span>
                         </div>
-                        <h3>Backend Development</h3>
-                        <div class="skill-progress">
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>PHP</span>
-                                    <span>85%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>Laravel</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>RESTful APIs</span>
-                                    <span>75%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
+                        <div class="floating-tech-badge badge-firebase" data-tech="Firebase">
+                            <i class="fas fa-fire"></i>
+                            <span>Firebase Cloud</span>
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card reveal">
-                        <div class="skill-icon">
+                        <div class="floating-tech-badge badge-api" data-tech="APIs">
+                            <i class="fas fa-network-wired"></i>
+                            <span>RESTful APIs</span>
+                        </div>
+                        <div class="floating-tech-badge badge-mysql" data-tech="MySQL">
                             <i class="fas fa-database"></i>
+                            <span>MySQL Schema</span>
                         </div>
-                        <h3>Database & Tools</h3>
-                        <div class="skill-progress">
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>MySQL</span>
-                                    <span>85%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar (Horizontal 4-Metric Strip) -->
+    <section class="trust-bar-section">
+        <div class="container-fluid px-lg-5">
+            <div class="trust-bar-container">
+                <div class="row g-3 g-lg-4 align-items-center">
+                    <div class="col-6 col-lg-3">
+                        <div class="trust-card">
+                            <div class="trust-icon"><i class="fas fa-briefcase"></i></div>
+                            <div class="trust-text">
+                                <h3>5+ Years</h3>
+                                <p>Engineering &amp; Contracting</p>
                             </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>Git</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="trust-card">
+                            <div class="trust-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="trust-text">
+                                <h3>19+ Projects</h3>
+                                <p>Shipped Web &amp; Mobile Systems</p>
                             </div>
-                            <div class="skill-item">
-                                <div class="skill-info">
-                                    <span>Database Design</span>
-                                    <span>75%</span>
-                                </div>
-                                <div class="progress">
-                                    <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="trust-card">
+                            <div class="trust-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="trust-text">
+                                <h3>Full Stack</h3>
+                                <p>&amp; Cross-Platform Flutter</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="trust-card">
+                            <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="trust-text">
+                                <h3>100% Ownership</h3>
+                                <p>Architecture to Production</p>
                             </div>
                         </div>
                     </div>
@@ -338,139 +205,560 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section-padding">
-        <div class="container">
-            <h2 class="section-title" data-text="My Projects">My Projects</h2>
-
-            <!-- Project Filters -->
-            <div class="project-filters text-center mb-5 reveal">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="frontend">Frontend</button>
-                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-                <button class="filter-btn" data-filter="api">API</button>
+    <!-- Services Grid (4 Clean Business Solution Cards) -->
+    <section id="services" class="services-section section-padding">
+        <div class="container-fluid px-lg-5">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="section-tag"><i class="fas fa-cogs me-1"></i> Core Offerings</span>
+                <h2 class="section-heading">Business Solutions &amp; Engineering Services</h2>
+                <p class="section-subtext">Delivering production-grade software architectures tailored to scale user traffic, convert customers, and automate business operations.</p>
             </div>
 
             <div class="row g-4">
-                <!-- Background Removal Website -->
-                <div class="col-md-6 col-lg-4 project-item api reveal">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="images/bg-removal.jpg" alt="Background Removal Website" class="project-img">
-                            <div class="project-overlay">
-                                <div class="project-preview">
-                                    <a href="https://my-background-removal.netlify.app/" class="preview-link"
-                                        title="Live Demo">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a href="https://github.com/shabbeerumer/bg_removal_website" class="github-link"
-                                        title="View Code">
-                                        <i class="fab fa-github"></i>
-                                    </a>
+                <!-- Service 1: Full-Stack Web -->
+                <div class="col-lg-3 col-md-6 reveal">
+                    <div class="service-box">
+                        <div class="service-icon-wrap">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Full-Stack Web Apps</h3>
+                        <p class="service-desc">Custom web platforms built with PHP, Laravel, and modern JavaScript, engineered for high concurrency and robust data integrity.</p>
+                        <ul class="service-deliverables">
+                            <li><i class="fas fa-check-circle"></i> Multi-tenant &amp; RBAC architectures</li>
+                            <li><i class="fas fa-check-circle"></i> Scalable MySQL database modeling</li>
+                            <li><i class="fas fa-check-circle"></i> High-converting responsive UI</li>
+                            <li><i class="fas fa-check-circle"></i> Custom client admin panels</li>
+                        </ul>
+                        <a href="#contact" class="service-action-link">Inquire for Web App &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Mobile Flutter -->
+                <div class="col-lg-3 col-md-6 reveal">
+                    <div class="service-box">
+                        <div class="service-icon-wrap">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Flutter Mobile Apps</h3>
+                        <p class="service-desc">Native-speed cross-platform iOS &amp; Android applications built with Flutter and Dart, backed by real-time cloud architectures.</p>
+                        <ul class="service-deliverables">
+                            <li><i class="fas fa-check-circle"></i> Single-codebase iOS &amp; Android</li>
+                            <li><i class="fas fa-check-circle"></i> Bloc / Provider reactive state</li>
+                            <li><i class="fas fa-check-circle"></i> Firebase Auth, Firestore &amp; FCM</li>
+                            <li><i class="fas fa-check-circle"></i> Offline-first SQLite persistence</li>
+                        </ul>
+                        <a href="#contact" class="service-action-link">Inquire for Mobile App &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Service 3: REST APIs & Dashboards -->
+                <div class="col-lg-3 col-md-6 reveal">
+                    <div class="service-box">
+                        <div class="service-icon-wrap">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Custom APIs &amp; Dashboards</h3>
+                        <p class="service-desc">High-throughput RESTful endpoints and executive analytics dashboards with Chart.js, aggregating real-time metrics and APIs.</p>
+                        <ul class="service-deliverables">
+                            <li><i class="fas fa-check-circle"></i> REST API design &amp; serialization</li>
+                            <li><i class="fas fa-check-circle"></i> Interactive Chart.js analytics</li>
+                            <li><i class="fas fa-check-circle"></i> Secure OAuth2 &amp; JWT auth</li>
+                            <li><i class="fas fa-check-circle"></i> Third-party webhook automations</li>
+                        </ul>
+                        <a href="#contact" class="service-action-link">Inquire for API / Dashboard &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Service 4: E-Commerce & Payments -->
+                <div class="col-lg-3 col-md-6 reveal">
+                    <div class="service-box">
+                        <div class="service-icon-wrap">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h3>E-Commerce &amp; Payments</h3>
+                        <p class="service-desc">Turnkey digital storefronts with dynamic product catalogs, friction-free cart checkout flows, and payment gateway integrations.</p>
+                        <ul class="service-deliverables">
+                            <li><i class="fas fa-check-circle"></i> Stripe &amp; custom payment SDKs</li>
+                            <li><i class="fas fa-check-circle"></i> Real-time cart drawer &amp; orders</li>
+                            <li><i class="fas fa-check-circle"></i> Inventory &amp; catalog management</li>
+                            <li><i class="fas fa-check-circle"></i> Core Web Vitals conversion UX</li>
+                        </ul>
+                        <a href="#contact" class="service-action-link">Inquire for E-Commerce &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Technical Architecture Section -->
+    <section id="skills" class="skills-section section-padding">
+        <div class="container-fluid px-lg-5">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="section-tag"><i class="fas fa-microchip me-1"></i> Technical Stack &amp; Tooling</span>
+                <h2 class="section-heading">Modern Architecture &amp; Technical Capabilities</h2>
+                <p class="section-subtext">Proven engineering across cross-platform mobile apps, reactive frontends, resilient RESTful backends, and cloud data architectures.</p>
+            </div>
+
+            <!-- Top Visual Gauges Strip (Circular SVG Rings) -->
+            <div class="skills-overview-strip mb-5 reveal">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-6 col-md-3">
+                        <div class="skill-circle" data-percentage="92">
+                            <div class="circle-wrapper">
+                                <div class="circle-progress">
+                                    <div class="circle-inner">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span class="percentage">92%</span>
+                                    </div>
                                 </div>
+                                <div class="skill-glow"></div>
+                            </div>
+                            <span class="skill-label">Flutter &amp; Dart</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="skill-circle" data-percentage="88">
+                            <div class="circle-wrapper">
+                                <div class="circle-progress">
+                                    <div class="circle-inner">
+                                        <i class="fab fa-laravel"></i>
+                                        <span class="percentage">88%</span>
+                                    </div>
+                                </div>
+                                <div class="skill-glow"></div>
+                            </div>
+                            <span class="skill-label">PHP &amp; Laravel</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="skill-circle" data-percentage="90">
+                            <div class="circle-wrapper">
+                                <div class="circle-progress">
+                                    <div class="circle-inner">
+                                        <i class="fab fa-js"></i>
+                                        <span class="percentage">90%</span>
+                                    </div>
+                                </div>
+                                <div class="skill-glow"></div>
+                            </div>
+                            <span class="skill-label">JavaScript (ES6+)</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="skill-circle" data-percentage="88">
+                            <div class="circle-wrapper">
+                                <div class="circle-progress">
+                                    <div class="circle-inner">
+                                        <i class="fas fa-fire"></i>
+                                        <span class="percentage">88%</span>
+                                    </div>
+                                </div>
+                                <div class="skill-glow"></div>
+                            </div>
+                            <span class="skill-label">Firebase &amp; APIs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Categorized Technical Stack Cards -->
+            <div class="row g-4 mb-5">
+                <!-- Frontend Engineering -->
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fab fa-html5"></i>
+                        </div>
+                        <h3>Frontend Engineering</h3>
+                        <div class="skill-progress" data-progress="92">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <ul class="skill-features">
+                            <li><i class="fas fa-check-circle"></i> Semantic HTML5, CSS3, &amp; WCAG Accessibility</li>
+                            <li><i class="fas fa-check-circle"></i> Bootstrap 5, Tailwind CSS, &amp; Cyber Glassmorphism</li>
+                            <li><i class="fas fa-check-circle"></i> Modern JavaScript (ES6+), Async/Await &amp; DOM Speed</li>
+                            <li><i class="fas fa-check-circle"></i> High-converting responsive layouts for all viewports</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Backend & Database Architecture -->
+                <div class="col-lg-4 col-md-6 reveal">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fab fa-php"></i>
+                        </div>
+                        <h3>Backend &amp; Database Architecture</h3>
+                        <div class="skill-progress" data-progress="88">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <ul class="skill-features">
+                            <li><i class="fas fa-check-circle"></i> PHP 8+ Object-Oriented Architecture &amp; MVC</li>
+                            <li><i class="fas fa-check-circle"></i> Laravel Framework (Eloquent, Sanctum, Queues)</li>
+                            <li><i class="fas fa-check-circle"></i> MySQL Relational Modeling &amp; Query Optimization</li>
+                            <li><i class="fas fa-check-circle"></i> Secure RESTful API serialization &amp; token security</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Mobile App Development (Flutter) -->
+                <div class="col-lg-4 col-md-12 reveal">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Cross-Platform Mobile (Flutter)</h3>
+                        <div class="skill-progress" data-progress="92">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <ul class="skill-features">
+                            <li><i class="fas fa-check-circle"></i> Single-codebase iOS &amp; Android Apps with Dart</li>
+                            <li><i class="fas fa-check-circle"></i> Bloc &amp; Provider Reactive State Management</li>
+                            <li><i class="fas fa-check-circle"></i> Firebase Firestore, Auth, Storage &amp; Push Alerts</li>
+                            <li><i class="fas fa-check-circle"></i> Payment Gateways (Stripe), SQLite &amp; Offline Caching</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Tech Stack Pills -->
+            <div class="tech-pills-box text-center mb-5 reveal">
+                <h4 class="tech-pills-title mb-3">Core Tech Stack Pills</h4>
+                <div class="tech-pills-grid">
+                    <div class="tech-pill"><i class="fas fa-mobile-alt text-cyan"></i> <span>Flutter</span></div>
+                    <div class="tech-pill"><i class="fas fa-bullseye text-cyan"></i> <span>Dart</span></div>
+                    <div class="tech-pill"><i class="fab fa-php text-cyan"></i> <span>PHP 8+</span></div>
+                    <div class="tech-pill"><i class="fab fa-laravel text-cyan"></i> <span>Laravel</span></div>
+                    <div class="tech-pill"><i class="fas fa-database text-cyan"></i> <span>MySQL</span></div>
+                    <div class="tech-pill"><i class="fab fa-js text-cyan"></i> <span>JavaScript</span></div>
+                    <div class="tech-pill"><i class="fas fa-fire text-cyan"></i> <span>Firebase Cloud</span></div>
+                    <div class="tech-pill"><i class="fas fa-plug text-cyan"></i> <span>RESTful APIs</span></div>
+                    <div class="tech-pill"><i class="fab fa-bootstrap text-cyan"></i> <span>Bootstrap 5</span></div>
+                    <div class="tech-pill"><i class="fab fa-git-alt text-cyan"></i> <span>Git &amp; GitHub</span></div>
+                    <div class="tech-pill"><i class="fas fa-credit-card text-cyan"></i> <span>Stripe Payments</span></div>
+                    <div class="tech-pill"><i class="fas fa-cubes text-cyan"></i> <span>Bloc &amp; Provider</span></div>
+                </div>
+            </div>
+
+            <!-- Tooling & Workflow Row -->
+            <div class="row g-4 reveal">
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fab fa-git-alt"></i></div>
+                        <h4>Version Control</h4>
+                        <p>Git, GitHub, Branching &amp; PRs</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h4>Responsive Design</h4>
+                        <p>Mobile-First &amp; Cross-Browser</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-code-branch"></i></div>
+                        <h4>API Testing</h4>
+                        <p>Postman &amp; JSON Serialization</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-6">
+                    <div class="tool-card">
+                        <div class="tool-icon"><i class="fas fa-terminal"></i></div>
+                        <h4>Deployment &amp; Cloud</h4>
+                        <p>cPanel, Netlify &amp; Linux CLI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase (Filter Pills + 3-Column Responsive Grid) -->
+    <section id="projects" class="projects-section section-padding">
+        <div class="container-fluid px-lg-5">
+            <div class="section-header text-center mb-4 reveal">
+                <span class="section-tag"><i class="fas fa-folder-open me-1"></i> Featured Case Studies</span>
+                <h2 class="section-heading">Client Solutions &amp; Production Builds</h2>
+                <p class="section-subtext">Explore production web platforms, Flutter mobile apps, e-commerce storefronts, and automated API systems.</p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="project-pill-filters reveal">
+                <button class="project-filter-pill active" data-filter="*"><i class="fas fa-border-all me-1"></i> All</button>
+                <button class="project-filter-pill" data-filter=".fullstack"><i class="fas fa-laptop-code me-1"></i> Web Apps</button>
+                <button class="project-filter-pill" data-filter=".mobile"><i class="fas fa-mobile-alt me-1"></i> Mobile</button>
+                <button class="project-filter-pill" data-filter=".ecommerce"><i class="fas fa-shopping-cart me-1"></i> E-Commerce</button>
+                <button class="project-filter-pill" data-filter=".api"><i class="fas fa-robot me-1"></i> APIs</button>
+            </div>
+
+            <!-- 3-Column Responsive Card Grid -->
+            <div class="row g-4" id="homepage-projects-grid">
+                <!-- 1. ShopyKart E-Commerce Storefront -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col ecommerce fullstack reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper">
+                            <span class="card-status-badge status-client"><span class="status-pulse"></span>Client Solution</span>
+                            <img src="images/shoppykart.jpg" alt="ShopyKart E-Commerce" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">E-Commerce Storefront</span>
+                            <h3 class="project-title card-project-title">ShopyKart E-Commerce</h3>
+                            <p class="project-desc card-project-value">High-converting digital storefront featuring dynamic category filters, persistent cart state calculations, and rapid checkout integration.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">HTML5</span>
+                                <span class="tech-pill tech-chip">CSS3</span>
+                                <span class="tech-pill tech-chip">JavaScript</span>
+                                <span class="tech-pill tech-chip">Bootstrap 5</span>
+                                <span class="tech-pill tech-chip">LocalStorage</span>
                             </div>
                         </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Background Removal Tool</h3>
-                            <p>A user-friendly tool for removing backgrounds from images using the Remove.bg API.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">HTML5</span>
-                                <span class="tech-tag">CSS3</span>
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">API</span>
-                            </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://shoppykart-website-front-end.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview
+                            </a>
+                            <a href="https://github.com/shabbeerumer/shopykart-ecommerce" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Code
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Laravel Tic Tac Toe -->
-                <div class="col-md-6 col-lg-4 project-item fullstack reveal">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="images/tictactoe.jpg" alt="Tic Tac Toe Game" class="project-img">
-                            <div class="project-overlay">
-                                <div class="project-preview">
-                                    <a href="https://umer.stagingsite.duckdns.org/" class="preview-link"
-                                        title="Play Game">
-                                        <i class="fas fa-gamepad"></i>
-                                    </a>
-                                    <a href="https://github.com/shabbeerumer/tic-tac-game" class="github-link"
-                                        title="View Code">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
+                <!-- 2. Enterprise Admin Panel Dashboard -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col fullstack reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper">
+                            <span class="card-status-badge status-enterprise"><span class="status-pulse"></span>Enterprise Solution</span>
+                            <img src="images/admin.jpg" alt="Admin Panel Dashboard" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">Dashboard &amp; Analytics</span>
+                            <h3 class="project-title card-project-title">Admin Panel Dashboard</h3>
+                            <p class="project-desc card-project-value">Real-time SaaS analytics dashboard with interactive data visualization, earnings metrics, employee tables, and automated reporting.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">HTML5</span>
+                                <span class="tech-pill tech-chip">CSS3</span>
+                                <span class="tech-pill tech-chip">Chart.js</span>
+                                <span class="tech-pill tech-chip">Bootstrap 5</span>
+                                <span class="tech-pill tech-chip">DataTables</span>
                             </div>
                         </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Laravel Tic Tac Toe</h3>
-                            <p>A modern implementation of the classic game with real-time updates and persistent game
-                                states.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">Laravel</span>
-                                <span class="tech-tag">MySQL</span>
-                                <span class="tech-tag">JavaScript</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Blog Website -->
-                <div class="col-md-6 col-lg-4 project-item frontend reveal">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="images/blog.jpg" alt="Blog Website" class="project-img">
-                            <div class="project-overlay">
-                                <div class="project-preview">
-                                    <a href="https://blog-website-page.netlify.app/" class="preview-link"
-                                        title="Live Demo">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a href="https://github.com/shabbeerumer/Blog_website_design_page"
-                                        class="github-link" title="View Code">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Blog Website</h3>
-                            <p>A clean and minimalistic blog website with a focus on content presentation and
-                                readability.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">HTML5</span>
-                                <span class="tech-tag">CSS3</span>
-                                <span class="tech-tag">Bootstrap</span>
-                            </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://adminpanal-website-page.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview
+                            </a>
+                            <a href="https://github.com/shabbeerumer/admin-panel-dashboard" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Code
+                            </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Weblog Design -->
-                <div class="col-md-6 col-lg-4 project-item frontend reveal">
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="images/weblog.jpg" alt="Weblog Website" class="project-img">
-                            <div class="project-overlay">
-                                <div class="project-preview">
-                                    <a href="https://weblog-website-page.netlify.app/" class="preview-link"
-                                        title="Live Demo">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a href="https://github.com/shabbeerumer/Weblog_website_design_page"
-                                        class="github-link" title="View Code">
-                                        <i class="fab fa-github"></i>
-                                    </a>
-                                </div>
+                <!-- 3. Bootie Footwear E-Store -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col ecommerce fullstack reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper">
+                            <span class="card-status-badge status-client"><span class="status-pulse"></span>Client Solution</span>
+                            <img src="images/bootie.jpeg" alt="Bootie Footwear E-Store" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">E-Commerce Storefront</span>
+                            <h3 class="project-title card-project-title">Bootie Footwear E-Store</h3>
+                            <p class="project-desc card-project-value">Modern footwear retail web application with product spotlight showcases, interactive sizing/variant selections, and optimized mobile shopping.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">HTML5</span>
+                                <span class="tech-pill tech-chip">CSS3</span>
+                                <span class="tech-pill tech-chip">JavaScript</span>
+                                <span class="tech-pill tech-chip">Bootstrap 5</span>
+                                <span class="tech-pill tech-chip">Responsive UI</span>
                             </div>
                         </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Weblog Design</h3>
-                            <p>An elegant blog-style website with responsive design and organized content sections.</p>
-                            <div class="project-tech">
-                                <span class="tech-tag">HTML5</span>
-                                <span class="tech-tag">CSS3</span>
-                                <span class="tech-tag">JavaScript</span>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://bootie-website-page.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview
+                            </a>
+                            <a href="https://github.com/shabbeerumer/bootie-shoe-store" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Daily Deen Mobile Companion -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col mobile reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper">
+                            <span class="card-status-badge status-play"><span class="status-pulse"></span>Live on Google Play</span>
+                            <img src="images/dailydeen.jpg" alt="Daily Deen — Islamic Companion" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">Mobile App (Flutter)</span>
+                            <h3 class="project-title card-project-title">Daily Deen — Islamic Companion</h3>
+                            <p class="project-desc card-project-value">Production cross-platform mobile app featuring automated GPS prayer times, audio Azan notifications, interactive Tasbeeh counter, and offline Hadith library.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">Flutter</span>
+                                <span class="tech-pill tech-chip">Dart</span>
+                                <span class="tech-pill tech-chip">Material 3</span>
+                                <span class="tech-pill tech-chip">Local Notifications</span>
+                                <span class="tech-pill tech-chip">REST APIs</span>
                             </div>
+                        </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://play.google.com/store/apps/details?id=com.umershabbeer.dailydeen" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fab fa-google-play me-1"></i> Live Preview
+                            </a>
+                            <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. AI Background Removal Tool -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col api reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper">
+                            <span class="card-status-badge status-ai"><span class="status-pulse"></span>AI Production</span>
+                            <img src="images/bg-removal.jpg" alt="AI Background Removal Tool" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">API &amp; Automation</span>
+                            <h3 class="project-title card-project-title">AI Background Removal Tool</h3>
+                            <p class="project-desc card-project-value">Automated image processing suite utilizing cloud AI vision APIs for instant multipart photo background cutout and transparent HD PNG export.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">JavaScript</span>
+                                <span class="tech-pill tech-chip">REST API</span>
+                                <span class="tech-pill tech-chip">Remove.bg API</span>
+                                <span class="tech-pill tech-chip">CSS3</span>
+                                <span class="tech-pill tech-chip">Cloudflare</span>
+                            </div>
+                        </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://my-background-removal.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview
+                            </a>
+                            <a href="https://github.com/shabbeerumer/bg_removal_website" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Weblog Publishing Portal -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col fullstack reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper">
+                            <span class="card-status-badge status-featured"><span class="status-pulse"></span>Featured Platform</span>
+                            <img src="images/weblog.jpg" alt="Weblog Publishing Portal" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">Editorial &amp; CMS</span>
+                            <h3 class="project-title card-project-title">Weblog Publishing Portal</h3>
+                            <p class="project-desc card-project-value">Digital media publishing portal with multi-column editorial magazine layouts, category tagging, newsletter capture, and social integration.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">HTML5</span>
+                                <span class="tech-pill tech-chip">CSS3 Grid</span>
+                                <span class="tech-pill tech-chip">JavaScript</span>
+                                <span class="tech-pill tech-chip">Flexbox</span>
+                                <span class="tech-pill tech-chip">Responsive Design</span>
+                            </div>
+                        </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://weblog-website-page.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fas fa-external-link-alt me-1"></i> Live Preview
+                            </a>
+                            <a href="https://github.com/shabbeerumer/Weblog_website_design_page" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 7. QR Toolkit — Smart Scanner & Generator -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col mobile reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper img-contain-dark">
+                            <span class="card-status-badge status-featured"><span class="status-pulse"></span>FLUTTER APP &bull; BETA</span>
+                            <img src="images/qr-toolkit.jpg" alt="QR Toolkit — Smart Scanner & Generator" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">UTILITY &amp; SECURITY APP</span>
+                            <h3 class="project-title card-project-title">QR Toolkit — Smart Scanner &amp; Generator</h3>
+                            <p class="project-desc card-project-value">All-in-one mobile utility featuring instant single/batch QR scanning, custom Wi-Fi &amp; link QR generation, malicious link safety checks, and JSON backup/history management.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">Flutter</span>
+                                <span class="tech-pill tech-chip">Dart</span>
+                                <span class="tech-pill tech-chip">Camera API</span>
+                                <span class="tech-pill tech-chip">Local Storage</span>
+                                <span class="tech-pill tech-chip">Material 3</span>
+                            </div>
+                        </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://wa.me/923433622516?text=Hi%20Umer,%20I%20would%20like%20to%20test%20the%20QR%20Toolkit%20Flutter%20app%20demo" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fab fa-whatsapp me-1"></i> Request APK Demo
+                            </a>
+                            <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Source Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Invoice Maker — Business Billing & Analytics -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col mobile reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper img-contain-dark">
+                            <span class="card-status-badge status-enterprise"><span class="status-pulse"></span>FLUTTER APP &bull; FINTECH</span>
+                            <img src="images/invoice-maker.jpg" alt="Invoice Maker — Business Billing & Analytics" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">BUSINESS &amp; BILLING APP</span>
+                            <h3 class="project-title card-project-title">Invoice Maker — Business Billing &amp; Analytics</h3>
+                            <p class="project-desc card-project-value">Cross-platform business invoicing app enabling instant PDF invoice generation, paid/pending payment tracking, revenue analytics dashboards, and client ledger history.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">Flutter</span>
+                                <span class="tech-pill tech-chip">Dart</span>
+                                <span class="tech-pill tech-chip">PDF Generation</span>
+                                <span class="tech-pill tech-chip">State Management</span>
+                                <span class="tech-pill tech-chip">Charts</span>
+                            </div>
+                        </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://wa.me/923433622516?text=Hi%20Umer,%20I%20would%20like%20to%20see%20a%20demo%20of%20your%20Invoice%20Maker%20app" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fab fa-whatsapp me-1"></i> Request APK Demo
+                            </a>
+                            <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Source Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Food For Everyone — Ordering & Tracking App -->
+                <div class="col-lg-4 col-md-6 col-12 featured-project-card-col mobile reveal">
+                    <div class="featured-project-card project-card">
+                        <div class="project-img-wrapper card-img-wrapper img-contain-dark">
+                            <span class="card-status-badge status-client"><span class="status-pulse"></span>FLUTTER APP &bull; ON-DEMAND</span>
+                            <img src="images/food-delivery.jpg" alt="Food For Everyone — Ordering & Tracking App" loading="lazy">
+                        </div>
+                        <div class="project-content card-body-content">
+                            <span class="project-type-tag">FOOD DELIVERY &amp; E-COMMERCE</span>
+                            <h3 class="project-title card-project-title">Food For Everyone — Ordering &amp; Tracking App</h3>
+                            <p class="project-desc card-project-value">Full-featured food ordering mobile app with category-based menu browsing, favorites management, dynamic cart checkout, user profiles, and live order history tracking.</p>
+                            <div class="tech-pills card-tech-badges">
+                                <span class="tech-pill tech-chip">Flutter</span>
+                                <span class="tech-pill tech-chip">Dart</span>
+                                <span class="tech-pill tech-chip">Firebase</span>
+                                <span class="tech-pill tech-chip">REST API</span>
+                                <span class="tech-pill tech-chip">UI/UX Design</span>
+                            </div>
+                        </div>
+                        <div class="project-footer card-actions-row">
+                            <a href="https://wa.me/923433622516?text=Hi%20Umer,%20I%20am%20interested%20in%20your%20Food%20Delivery%20Flutter%20app" target="_blank" rel="noopener noreferrer" class="btn-project btn-live btn-card-action btn-card-live">
+                                <i class="fab fa-whatsapp me-1"></i> Request APK Demo
+                            </a>
+                            <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" class="btn-project btn-code btn-card-action btn-card-code">
+                                <i class="fab fa-github me-1"></i> Source Code
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -478,27 +766,145 @@
 
             <!-- View All Projects Button -->
             <div class="text-center mt-5 reveal">
-                <a href="projects.html" class="btn btn-primary btn-lg">
-                    <span>View All Projects</span>
-                    <i class="fas fa-arrow-right"></i>
+                <a href="projects.html" class="btn btn-primary btn-lg hero-btn-primary px-5 py-3">
+                    <span>View All 19+ Production &amp; Mobile Builds</span>
+                    <i class="fas fa-arrow-right ms-2"></i>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title" data-text="Experience">Experience</h2>
+    <!-- About & Narrative Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container-fluid px-lg-5">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="section-tag"><i class="fas fa-user-tie me-1"></i> Background &amp; Credibility</span>
+                <h2 class="section-heading">Engineering Scalable Systems from Architecture to Production</h2>
+                <p class="section-subtext">Direct software contractor, agency founder, and full-stack engineer taking full ownership of business deliverables.</p>
+            </div>
+
+            <div class="row gy-5 align-items-center">
+                <!-- Left Column: Story, Philosophy & Milestones -->
+                <div class="col-lg-7">
+                    <div class="about-narrative-card reveal">
+                        <div class="about-tags mb-3">
+                            <span class="tag">Full-Stack Web Architect</span>
+                            <span class="tag">Flutter &amp; Mobile Engineer</span>
+                            <span class="tag">Founder @ Code With Us</span>
+                        </div>
+
+                        <h3 class="about-lead-title mb-3">
+                            Building Resilient Software that Converts Visitors into Revenue
+                        </h3>
+
+                        <p class="about-story-p">
+                            With over <strong>5+ years of software development experience</strong> across Dart, Flutter, PHP, Laravel, JavaScript, and Firebase, I specialize in engineering robust digital systems from initial schema design to cloud deployment. As an authoritative direct contractor and the founder of <strong>Code With Us</strong>, I take full ownership of business deliverables—eliminating friction between design, database schema, server APIs, and responsive mobile/web applications.
+                        </p>
+
+                        <p class="about-story-p mb-4">
+                            My engineering approach combines clean architecture principles, modular component trees, and strict performance benchmarking. Whether shipping a turnkey e-commerce platform, integrating real-time payment gateways, or deploying cross-platform mobile apps to app stores, my focus is delivering high-speed, secure, and revenue-generating software for clients worldwide.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="about-cta-row mb-4">
+                            <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg hero-btn-whatsapp me-3">
+                                <i class="fab fa-whatsapp me-2"></i>
+                                <span>Chat on WhatsApp</span>
+                            </a>
+                            <a href="#contact" class="btn btn-outline-cyan btn-lg">
+                                <span>Discuss Project Scope &rarr;</span>
+                            </a>
+                        </div>
+
+                        <!-- Milestone Stats Grid -->
+                        <div class="about-stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Projects Delivered</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">20+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">2500+</div>
+                                <div class="stat-label">Engineering Hours</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Leadership & Credibility Showcase -->
+                <div class="col-lg-5">
+                    <div class="about-leadership-card reveal">
+                        <div class="leadership-card-header">
+                            <div class="leadership-badge-icon"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h4 class="mb-1 text-white">Leadership &amp; Contracting Track Record</h4>
+                                <span class="text-cyan small font-weight-bold">Code With Us &bull; Direct Agency Ownership</span>
+                            </div>
+                        </div>
+
+                        <div class="leadership-body">
+                            <!-- Agency Milestone -->
+                            <div class="leadership-milestone mb-4">
+                                <div class="milestone-title-row">
+                                    <i class="fas fa-rocket text-cyan me-2"></i>
+                                    <h5>Founder &amp; Lead Developer</h5>
+                                </div>
+                                <span class="milestone-sub">Code With Us (Agency) &bull; 2023 - Present</span>
+                                <p class="milestone-desc">
+                                    Directed end-to-end development of cross-platform Flutter mobile applications and custom responsive web apps. Integrated client-side payment gateways, AI automation services, and Firebase real-time backends.
+                                </p>
+                            </div>
+
+                            <!-- Associate Role Milestone -->
+                            <div class="leadership-milestone mb-4">
+                                <div class="milestone-title-row">
+                                    <i class="fas fa-code text-cyan me-2"></i>
+                                    <h5>Associate Full Stack Developer &amp; IT Instructor</h5>
+                                </div>
+                                <span class="milestone-sub">Promotezz International Software House &bull; 2021 - Present</span>
+                                <p class="milestone-desc">
+                                    Engineered scalable web architectures, custom database schemas, and RESTful APIs using PHP, Laravel, and MySQL. Mentored and trained developers in core web stacks and cross-platform mobile workflows.
+                                </p>
+                            </div>
+
+                            <!-- Trust Checkmarks -->
+                            <div class="leadership-trust-list">
+                                <div class="trust-item"><i class="fas fa-check-circle text-cyan me-2"></i> 100% Direct Code Ownership</div>
+                                <div class="trust-item"><i class="fas fa-check-circle text-cyan me-2"></i> Clear Architectural Documentation</div>
+                                <div class="trust-item"><i class="fas fa-check-circle text-cyan me-2"></i> Fast, Transparent Turnaround Times</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Agency Highlights -->
+    <section id="experience" class="section-padding">
+        <div class="container-fluid px-lg-5">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="section-tag"><i class="fas fa-award me-1"></i> Track Record</span>
+                <h2 class="section-heading">Professional Experience &amp; Leadership</h2>
+                <p class="section-subtext">Direct agency ownership and enterprise software house engineering experience.</p>
+            </div>
+
             <div class="experience-wrapper">
-                <div class="experience-tabs">
+                <div class="experience-tabs reveal">
                     <button class="exp-tab active" data-target="work">
                         <i class="fas fa-briefcase"></i>
-                        <span>Work</span>
+                        <span>Engineering &amp; Agency</span>
                     </button>
                     <button class="exp-tab" data-target="education">
                         <i class="fas fa-graduation-cap"></i>
-                        <span>Education</span>
+                        <span>Academic &amp; Certs</span>
                     </button>
                 </div>
 
@@ -506,13 +912,58 @@
                     <!-- Work Experience -->
                     <div class="exp-content active" id="work">
                         <div class="exp-timeline">
+                            <!-- Agency Leadership -->
+                            <div class="timeline-item reveal">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <h3>Founder &amp; Lead Developer</h3>
+                                        <span class="company">
+                                            <i class="fas fa-building"></i>
+                                            Code With Us (Agency)
+                                        </span>
+                                    </div>
+                                    <div class="timeline-date">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        2023 - Present
+                                    </div>
+                                    <div class="timeline-description">
+                                        <p>Directing software engineering, technical architecture, and client delivery across high-impact mobile and web platforms.</p>
+                                        <div class="key-achievements">
+                                            <h4>Key Deliverables &amp; Leadership</h4>
+                                            <ul>
+                                                <li>
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Directed end-to-end development of cross-platform Flutter applications and custom responsive web apps for clients.</span>
+                                                </li>
+                                                <li>
+                                                    <i class="fas fa-check-circle"></i>
+                                                    <span>Integrated client-side payment gateways, AI automation services, and Firebase real-time backends.</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="tech-stack">
+                                            <span>Flutter</span>
+                                            <span>Dart</span>
+                                            <span>Firebase</span>
+                                            <span>Laravel</span>
+                                            <span>Stripe API</span>
+                                            <span>REST APIs</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Software House Role -->
                             <div class="timeline-item reveal">
                                 <div class="timeline-marker">
                                     <i class="fas fa-code"></i>
                                 </div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
-                                        <h3>Full Stack Developer Intern</h3>
+                                        <h3>Associate Full Stack Developer &amp; IT Instructor</h3>
                                         <span class="company">
                                             <i class="fas fa-building"></i>
                                             Promotezz International Software House
@@ -520,34 +971,30 @@
                                     </div>
                                     <div class="timeline-date">
                                         <i class="fas fa-calendar-alt"></i>
-                                        2025 - Present
+                                        2021 - Present
                                     </div>
                                     <div class="timeline-description">
-                                        <p>Currently working as an intern, gaining hands-on experience in modern web
-                                            development technologies and best practices.</p>
+                                        <p>Leading web architecture development while mentoring and training developers in modern software engineering principles.</p>
                                         <div class="key-achievements">
-                                            <h4>Key Achievements</h4>
+                                            <h4>Key Achievements &amp; Instruction</h4>
                                             <ul>
                                                 <li>
                                                     <i class="fas fa-check-circle"></i>
-                                                    <span>Developed and maintained multiple full-stack web
-                                                        applications</span>
+                                                    <span>Engineered scalable web architectures, custom database schemas, and RESTful APIs using PHP, Laravel, and MySQL.</span>
                                                 </li>
                                                 <li>
                                                     <i class="fas fa-check-circle"></i>
-                                                    <span>Implemented responsive designs and modern UI components</span>
-                                                </li>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Collaborated with senior developers on complex projects</span>
+                                                    <span>Mentored and trained developers in core web stacks and cross-platform mobile development workflows.</span>
                                                 </li>
                                             </ul>
                                         </div>
                                         <div class="tech-stack">
+                                            <span>PHP</span>
                                             <span>Laravel</span>
                                             <span>MySQL</span>
                                             <span>JavaScript</span>
-                                            <span>Bootstrap</span>
+                                            <span>Vue / React</span>
+                                            <span>REST APIs</span>
                                         </div>
                                     </div>
                                 </div>
@@ -564,36 +1011,18 @@
                                 </div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
-                                        <h3>BSc Engineering (Part 1)</h3>
+                                        <h3>BSc Software Engineering</h3>
                                         <span class="company">
                                             <i class="fas fa-graduation-cap"></i>
-                                            ALfalah College
+                                            Alfalah College
                                         </span>
                                     </div>
                                     <div class="timeline-date">
                                         <i class="fas fa-calendar-alt"></i>
-                                        2025 - Present
+                                        Software Engineering Focus
                                     </div>
                                     <div class="timeline-description">
-                                        <p>Currently pursuing my degree with a focus on software engineering and modern
-                                            development practices.</p>
-                                        <div class="key-achievements">
-                                            <h4>Key Learnings</h4>
-                                            <ul>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Advanced programming concepts and algorithms</span>
-                                                </li>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Software architecture and design patterns</span>
-                                                </li>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Database management and system design</span>
-                                                </li>
-                                            </ul>
-                                        </div>
+                                        <p>Comprehensive computer science and engineering curriculum covering distributed systems, software design patterns, and database optimization.</p>
                                     </div>
                                 </div>
                             </div>
@@ -604,43 +1033,18 @@
                                 </div>
                                 <div class="timeline-content">
                                     <div class="timeline-header">
-                                        <h3>Full Stack Development Course</h3>
+                                        <h3>Full-Stack &amp; Mobile Development Certification</h3>
                                         <span class="company">
-                                            <i class="fas fa-building"></i>
+                                            <i class="fas fa-award"></i>
                                             Promotezz International
                                         </span>
                                     </div>
                                     <div class="timeline-date">
                                         <i class="fas fa-calendar-alt"></i>
-                                        2024
+                                        2024 - 2025
                                     </div>
                                     <div class="timeline-description">
-                                        <p>Completed an intensive 4-month course covering modern web development
-                                            technologies and practices.</p>
-                                        <div class="key-achievements">
-                                            <h4>Key Skills Acquired</h4>
-                                            <ul>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Frontend development with modern frameworks</span>
-                                                </li>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Backend development with PHP and Laravel</span>
-                                                </li>
-                                                <li>
-                                                    <i class="fas fa-check-circle"></i>
-                                                    <span>Database design and API development</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                        <div class="tech-stack">
-                                            <span>HTML5</span>
-                                            <span>CSS3</span>
-                                            <span>JavaScript</span>
-                                            <span>PHP</span>
-                                            <span>Laravel</span>
-                                        </div>
+                                        <p>Intensive professional training in modern web engineering, Laravel framework, RESTful services, and cross-platform client development.</p>
                                     </div>
                                 </div>
                             </div>
@@ -651,68 +1055,83 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact Section (Dual-Column Layout) -->
     <section id="contact" class="section-padding">
-        <div class="container">
-            <h2 class="section-title reveal" data-text="Get In Touch">Get In Touch</h2>
+        <div class="container-fluid px-lg-5">
+            <div class="section-header text-center mb-5 reveal">
+                <span class="section-tag"><i class="fas fa-comments me-1"></i> Direct Inquiries</span>
+                <h2 class="section-heading">Let's Discuss Your Project</h2>
+                <p class="section-subtext">Ready to deploy a high-converting web platform or cross-platform Flutter mobile app? Reach out directly for project scopes and timelines.</p>
+            </div>
+
             <div class="row gy-4">
+                <!-- Left Column: Direct Contact Details -->
                 <div class="col-lg-5">
                     <div class="contact-info reveal">
                         <div class="contact-header">
-                            <h3 class="mb-4">Let's discuss your project</h3>
-                            <p class=" mb-5 ">Feel free to reach out if you want to collaborate with me, or
-                                simply have a chat.</p>
+                            <h3 class="mb-3">Start a Conversation</h3>
+                            <p class="mb-4">Available for direct software contracting, agency collaborations, and custom business system builds.</p>
                         </div>
+
+                        <!-- Direct WhatsApp -->
+                        <div class="contact-info-item">
+                            <div class="icon-box" style="background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.35);">
+                                <i class="fab fa-whatsapp text-success"></i>
+                            </div>
+                            <h3>Direct WhatsApp</h3>
+                            <p>+92 343 3622516</p>
+                            <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer" class="contact-link">
+                                <span>Chat on WhatsApp</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Email -->
                         <div class="contact-info-item">
                             <div class="icon-box">
                                 <i class="fas fa-envelope"></i>
                             </div>
-                            <h3>Email Me</h3>
+                            <h3>Direct Email</h3>
                             <p>shabbeerumer@gmail.com</p>
                             <a href="mailto:shabbeerumer@gmail.com" class="contact-link">
                                 <span>Send Email</span>
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
-                        <div class="contact-info-item">
-                            <div class="icon-box">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <h3>Call Me</h3>
-                            <p>+923433622516</p>
-                            <a href="tel:+923433622516" class="contact-link">
-                                <span>Make Call</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
+
+                        <!-- Location -->
                         <div class="contact-info-item">
                             <div class="icon-box">
                                 <i class="fas fa-map-marker-alt"></i>
                             </div>
                             <h3>Location</h3>
-                            <p>Rahim yar khan, Pakistan</p>
-                            <a href="https://www.google.com/maps/place/Rahim+Yar+Khan,+Punjab,+Pakistan" class="contact-link" target="_blank">
+                            <p>Rahim Yar Khan, Punjab, Pakistan</p>
+                            <a href="https://www.google.com/maps/place/Rahim+Yar+Khan,+Punjab,+Pakistan" class="contact-link"
+                                target="_blank" rel="noopener noreferrer">
                                 <span>View on Map</span>
                                 <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
+
+                        <!-- Social Media -->
                         <div class="social-links mt-4">
-                            <a href="https://github.com/shabbeerumer" target="_blank" title="GitHub"><i
+                            <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" title="GitHub"><i
                                     class="fab fa-github"></i></a>
-                            <a href="https://linkedin.com/in/umer-shabbeer" target="_blank" title="LinkedIn"><i
+                            <a href="https://linkedin.com/in/umer-shabbeer" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i
                                     class="fab fa-linkedin"></i></a>
-                            <a href="https://www.youtube.com/channel/UCzLML7a12p-lWg_HcZofNvw" target="_blank"
+                            <a href="https://www.youtube.com/channel/UCzLML7a12p-lWg_HcZofNvw" target="_blank" rel="noopener noreferrer"
                                 title="YouTube"><i class="fab fa-youtube"></i></a>
-                            <a href="https://instagram.com/codewithus_dev/?next=/" target="_blank" title="Instagram"><i
+                            <a href="https://instagram.com/codewithus_dev/?next=/" target="_blank" rel="noopener noreferrer" title="Instagram"><i
                                     class="fab fa-instagram"></i></a>
-                            <a href="https://facebook.com/profile.php?id=61569340200996" target="_blank"
+                            <a href="https://facebook.com/profile.php?id=61569340200996" target="_blank" rel="noopener noreferrer"
                                 title="Facebook"><i class="fab fa-facebook"></i></a>
-                            <a href="https://wa.me/923433622516" target="_blank"
+                            <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer"
                                 title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                         </div>
-
                     </div>
                 </div>
+
+                <!-- Right Column: EmailJS Contact Form -->
                 <div class="col-lg-7">
                     <div class="contact-form-wrapper reveal">
                         <form id="contact-form" class="contact-form">
@@ -725,7 +1144,7 @@
                                                 <i class="fas fa-user"></i>
                                             </span>
                                             <input type="text" name="name" id="name" class="form-control"
-                                                placeholder="John Doe" required>
+                                                placeholder="Client or Company Name" required>
                                         </div>
                                     </div>
                                 </div>
@@ -737,73 +1156,65 @@
                                                 <i class="fas fa-envelope"></i>
                                             </span>
                                             <input type="email" name="email" id="email" class="form-control"
-                                                placeholder="john@example.com" required>
+                                                placeholder="client@company.com" required>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="subject">Subject</label>
+                                <label for="subject">Project Scope / Service</label>
                                 <div class="input-group">
                                     <span class="input-group-text">
-                                        <i class="fas fa-pencil-alt"></i>
+                                        <i class="fas fa-layer-group"></i>
                                     </span>
                                     <input type="text" name="subject" id="subject" class="form-control"
-                                        placeholder="Project Inquiry" required>
+                                        placeholder="e.g. Flutter Mobile App / Full-Stack Platform" required>
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="message">Message</label>
+                                <label for="message">Project Requirements &amp; Timeline</label>
                                 <div class="input-group">
                                     <span class="input-group-text">
                                         <i class="fas fa-comment-alt"></i>
                                     </span>
                                     <textarea id="message" name="message" class="form-control" rows="5"
-                                        placeholder="Your message here..." required></textarea>
+                                        placeholder="Tell me about your product specifications, target timeline, or contracting deliverables..." required></textarea>
                                 </div>
                             </div>
                             <div class="form-submit">
-                                <button type="submit" class="btn btn-primary">
-                                    <span>Send Message</span>
-                                    <i class="fas fa-paper-plane"></i>
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <span>Send Project Inquiry</span>
+                                    <i class="fas fa-paper-plane ms-2"></i>
                                 </button>
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
-
-
-        </div>
-        <div class="contact-shapes">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
-            <div class="shape shape-3"></div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-top">
-            <div class="container">
+            <div class="container-fluid px-lg-5">
                 <div class="row gy-4">
                     <div class="col-lg-4">
                         <div class="footer-info">
                             <h3 class="footer-logo">Umer Shabbeer</h3>
-                            <p>A passionate Full Stack Developer crafting beautiful web experiences with modern
-                                technologies.</p>
+                            <p>Full-Stack Web &amp; Cross-Platform Mobile App Developer specializing in scalable business systems, custom REST APIs, and high-conversion client solutions.</p>
                             <div class="social-links">
-                                <a href="https://github.com/shabbeerumer" target="_blank" title="GitHub"><i
+                                <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" title="GitHub"><i
                                         class="fab fa-github"></i></a>
-                                <a href="https://linkedin.com/in/umer-shabbeer" target="_blank" title="LinkedIn"><i
+                                <a href="https://linkedin.com/in/umer-shabbeer" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i
                                         class="fab fa-linkedin"></i></a>
-                                <a href="https://www.youtube.com/channel/UCzLML7a12p-lWg_HcZofNvw" target="_blank"
+                                <a href="https://www.youtube.com/channel/UCzLML7a12p-lWg_HcZofNvw" target="_blank" rel="noopener noreferrer"
                                     title="YouTube"><i class="fab fa-youtube"></i></a>
-                                <a href="https://instagram.com/codewithus_dev/?next=/" target="_blank"
+                                <a href="https://instagram.com/codewithus_dev/?next=/" target="_blank" rel="noopener noreferrer"
                                     title="Instagram"><i class="fab fa-instagram"></i></a>
-                                <a href="https://facebook.com/profile.php?id=61569340200996" target="_blank"
+                                <a href="https://facebook.com/profile.php?id=61569340200996" target="_blank" rel="noopener noreferrer"
                                     title="Facebook"><i class="fab fa-facebook"></i></a>
-                                <a href="https://wa.me/923433622516" target="_blank"
+                                <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer"
                                     title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                             </div>
                         </div>
@@ -813,27 +1224,30 @@
                             <h4>Quick Links</h4>
                             <ul>
                                 <li><a href="#home">Home</a></li>
-                                <li><a href="#about">About</a></li>
+                                <li><a href="#services">Services</a></li>
                                 <li><a href="#skills">Skills</a></li>
                                 <li><a href="#projects">Projects</a></li>
+                                <li><a href="#about">About</a></li>
+                                <li><a href="#experience">Experience</a></li>
+                                <li><a href="#contact">Contact</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-lg-2 col-6">
                         <div class="footer-links">
-                            <h4>Services</h4>
+                            <h4>Solutions</h4>
                             <ul>
-                                <li><a href="#">Web Design</a></li>
-                                <li><a href="#">Web Development</a></li>
-                                <li><a href="#">API Development</a></li>
-                                <li><a href="#">Database Design</a></li>
+                                <li><a href="#services">Web Platforms</a></li>
+                                <li><a href="#services">Flutter Apps</a></li>
+                                <li><a href="#services">RESTful APIs</a></li>
+                                <li><a href="#services">E-Commerce</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-lg-4">
                         <div class="footer-newsletter">
-                            <h4>Newsletter</h4>
-                            <p>Subscribe to get updates about my latest work and tech articles</p>
+                            <h4>Client Newsletter</h4>
+                            <p>Subscribe for insights on software architecture, Flutter development, and high-conversion systems.</p>
                             <form class="newsletter-form">
                                 <div class="input-group">
                                     <input type="email" class="form-control" placeholder="Enter your email">
@@ -848,16 +1262,24 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="container">
-                <div class="copyright">
-                    &copy; 2024 <strong>Umer Shabbeer</strong>. All Rights Reserved
-                </div>
-                <div class="credits">
-                    Designed with <i class="fas fa-heart"></i> by <a href="#">Umer Shabbeer</a>
+            <div class="container-fluid px-lg-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div class="copyright">
+                        &copy; 2026 <strong>Umer Shabbeer</strong>. All Rights Reserved.
+                    </div>
+                    <div class="credits">
+                        Engineered with <i class="fas fa-heart text-danger"></i> by <a href="#home">Umer Shabbeer</a>
+                    </div>
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- Fixed Floating WhatsApp Action Button (FAB) -->
+    <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="fab-pulse"></span>
+    </a>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

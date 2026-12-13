@@ -5,29 +5,35 @@
 
 // Typing effect
 const typedTextSpan = document.querySelector('.typed-text');
-const textArray = ['Full Stack Developer', 'Web Designer', 'Problem Solver'];
+const textArray = [
+    'Full-Stack Web Engineer',
+    'Flutter & Cross-Platform Mobile Developer',
+    'Custom API & Dashboard Architect'
+];
 let textArrayIndex = 0;
 let charIndex = 0;
 
 function type() {
+    if (!typedTextSpan) return;
     if (charIndex < textArray[textArrayIndex].length) {
         typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
         charIndex++;
-        setTimeout(type, 100);
+        setTimeout(type, 90);
     } else {
         setTimeout(erase, 2000);
     }
 }
 
 function erase() {
+    if (!typedTextSpan) return;
     if (charIndex > 0) {
         typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
         charIndex--;
-        setTimeout(erase, 50);
+        setTimeout(erase, 45);
     } else {
         textArrayIndex++;
         if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-        setTimeout(type, 1000);
+        setTimeout(type, 800);
     }
 }
 
@@ -131,45 +137,214 @@ const reveal = () => {
 
 window.addEventListener('scroll', reveal);
 window.addEventListener('load', reveal);
+document.addEventListener('DOMContentLoaded', reveal);
 
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+// Smooth scrolling for navigation links with navbar offset
+document.querySelectorAll('a[href^="#"], a[href*="index.html#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (!href) return;
+        const hashIndex = href.indexOf('#');
+        if (hashIndex === -1) return;
+        const hash = href.substring(hashIndex);
+        if (!hash || hash === '#' || hash === '#!') return;
+
+        // Support #hero alias targeting #home
+        const targetSelector = (hash === '#hero') ? '#home' : hash;
+        const target = document.querySelector(targetSelector);
         if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
+            e.preventDefault();
+            const navHeight = document.querySelector('.navbar')?.offsetHeight || 75;
+            const targetPos = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+            window.scrollTo({
+                top: targetPos,
+                behavior: 'smooth'
             });
+
+            // Close mobile navbar dropdown if open
+            const navCollapse = document.getElementById('navbarNav');
+            if (navCollapse && navCollapse.classList.contains('show') && window.bootstrap) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                if (bsCollapse) bsCollapse.hide();
+            }
         }
     });
 });
 
-// Active navigation link highlighting
-const sections = document.querySelectorAll('section');
-const navLinks = document.querySelectorAll('.nav-link');
-
+// Active navigation link highlighting (ScrollSpy)
 const updateNav = () => {
-    let current = '';
+    const navLinks = document.querySelectorAll('.modern-navbar .nav-link');
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
 
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= sectionTop - 60) {
-            current = section.getAttribute('id');
+    // Bottom of page detection (activates contact link)
+    if (window.pageYOffset + windowHeight >= documentHeight - 60) {
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href') || '';
+            const hash = href.includes('#') ? href.split('#')[1] : href;
+            link.classList.toggle('active', hash === 'contact');
+        });
+        return;
+    }
+
+    const sectionIds = ['home', 'services', 'skills', 'projects', 'about', 'experience', 'contact'];
+    let current = 'home';
+
+    sectionIds.forEach(id => {
+        const section = document.getElementById(id);
+        if (section) {
+            const top = section.offsetTop - 110;
+            const height = section.offsetHeight;
+            if (window.pageYOffset >= top && window.pageYOffset < top + height) {
+                current = id;
+            }
         }
     });
 
     navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').substring(1) === current) {
-            link.classList.add('active');
+        const href = link.getAttribute('href') || '';
+        const hash = href.includes('#') ? href.split('#')[1] : href;
+        // Support home / hero matching
+        const isMatch = (hash === current) || (current === 'home' && (hash === 'home' || hash === 'hero'));
+        link.classList.toggle('active', isMatch);
+    });
+};
+
+window.addEventListener('scroll', updateNav, { passive: true });
+window.addEventListener('resize', updateNav, { passive: true });
+window.addEventListener('load', updateNav);
+document.addEventListener('DOMContentLoaded', updateNav);
+
+// Circular Progress Animation for Skills Gauges
+const animateCircularProgress = () => {
+    const circles = document.querySelectorAll('.skill-circle');
+    if (!circles.length) return;
+
+    const width = window.innerWidth;
+    let circleRadius, svgSize, strokeWidth;
+
+    if (width <= 360) {
+        circleRadius = 28;
+        svgSize = 70;
+        strokeWidth = 4;
+    } else if (width <= 480) {
+        circleRadius = 32;
+        svgSize = 80;
+        strokeWidth = 5;
+    } else if (width <= 768) {
+        circleRadius = 38;
+        svgSize = 95;
+        strokeWidth = 6;
+    } else if (width <= 991) {
+        circleRadius = 42;
+        svgSize = 105;
+        strokeWidth = 6;
+    } else {
+        circleRadius = 48;
+        svgSize = 120;
+        strokeWidth = 7;
+    }
+
+    circles.forEach(circle => {
+        const percentage = parseFloat(circle.getAttribute('data-percentage')) || 0;
+        const circumference = 2 * Math.PI * circleRadius;
+        const offset = circumference - (percentage / 100) * circumference;
+
+        let svg = circle.querySelector('svg');
+        let path;
+
+        if (!svg) {
+            svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            path = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+
+            const centerPoint = svgSize / 2;
+
+            svg.setAttribute('width', svgSize);
+            svg.setAttribute('height', svgSize);
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            svg.style.transform = 'rotate(-90deg)';
+            svg.style.zIndex = '2';
+            svg.style.pointerEvents = 'none';
+
+            path.setAttribute('cx', centerPoint);
+            path.setAttribute('cy', centerPoint);
+            path.setAttribute('r', circleRadius);
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', '#00f2fe');
+            path.setAttribute('stroke-width', strokeWidth);
+            path.setAttribute('stroke-linecap', 'round');
+            path.style.strokeDasharray = circumference;
+            path.style.strokeDashoffset = circumference;
+            path.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            path.style.filter = 'drop-shadow(0 0 6px rgba(0, 242, 254, 0.7))';
+
+            svg.appendChild(path);
+            const progressContainer = circle.querySelector('.circle-progress');
+            if (progressContainer) {
+                progressContainer.appendChild(svg);
+            }
+
+            setTimeout(() => {
+                path.style.strokeDashoffset = offset;
+            }, 120);
+        } else {
+            path = svg.querySelector('circle');
+            if (path) {
+                path.style.strokeDashoffset = offset;
+            }
         }
     });
 };
 
-window.addEventListener('scroll', updateNav);
+// Linear Progress Bar Animation for Skills Cards
+const animateSkillProgressBars = () => {
+    const progressBars = document.querySelectorAll('.skill-card .skill-progress');
+    progressBars.forEach(container => {
+        const progress = parseFloat(container.getAttribute('data-progress')) || 0;
+        const bar = container.querySelector('.progress-bar');
+        if (bar) {
+            bar.style.transform = `scaleX(${progress / 100})`;
+        }
+    });
+};
+
+// Observer for Skills animations
+const observeSkills = () => {
+    const skillsSection = document.getElementById('skills');
+    if (!skillsSection) return;
+
+    if (!('IntersectionObserver' in window)) {
+        animateCircularProgress();
+        animateSkillProgressBars();
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCircularProgress();
+                animateSkillProgressBars();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    observer.observe(skillsSection);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    observeSkills();
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            document.querySelectorAll('.circle-progress svg').forEach(s => s.remove());
+            animateCircularProgress();
+        }, 200);
+    });
+});
 
 // Newsletter form handling
 document.querySelector('.newsletter-form').addEventListener('submit', function (e) {
@@ -486,38 +661,49 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Project filtering
-const filterButtons = document.querySelectorAll('.filter-btn');
-const projectItems = document.querySelectorAll('.project-item');
+// Project filtering (Homepage & Showcase)
+const filterButtons = document.querySelectorAll('.project-filter-pill, .filter-btn');
+const projectItems = document.querySelectorAll('.featured-project-card-col, .project-item');
 
-filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        // Remove active class from all buttons
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        // Add active class to clicked button
-        button.classList.add('active');
+if (filterButtons.length && projectItems.length) {
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            button.classList.add('active');
 
-        const filterValue = button.getAttribute('data-filter');
+            const filterValue = button.getAttribute('data-filter');
 
-        projectItems.forEach(item => {
-            if (filterValue === 'all' || item.classList.contains(filterValue)) {
-                item.style.display = 'block';
-                setTimeout(() => {
-                    item.classList.add('show');
-                }, 100);
-            } else {
-                item.classList.remove('show');
-                setTimeout(() => {
-                    item.style.display = 'none';
-                }, 300);
-            }
+            projectItems.forEach(item => {
+                const matches = filterValue === '*' || filterValue === 'all' || 
+                    (filterValue.startsWith('.') ? item.matches(filterValue) : item.classList.contains(filterValue));
+
+                if (matches) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.classList.add('show');
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    item.classList.remove('show');
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(15px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 250);
+                }
+            });
         });
     });
-});
 
-// Initialize project items
-window.addEventListener('load', () => {
-    projectItems.forEach(item => {
-        item.classList.add('show');
+    // Initialize all project items
+    window.addEventListener('load', () => {
+        projectItems.forEach(item => {
+            item.classList.add('show');
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+        });
     });
-});
+}

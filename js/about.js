@@ -61,6 +61,7 @@ const initTechItems = () => {
 // Animated text reveal
 const initTextReveal = () => {
     const title = document.querySelector('.hero-title');
+    if (!title || title.querySelector('.gradient-text')) return;
     const words = title.textContent.trim().split(' ');
     title.textContent = '';
 

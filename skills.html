@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skills - Umer Shabbeer</title>
+    <title>Technical Skills - Umer Shabbeer | Full-Stack &amp; Mobile App Developer</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
@@ -20,21 +20,34 @@
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Umer Shabbeer</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <!-- Sticky Modern Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top modern-navbar">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand d-flex align-items-center" href="index.html#home">
+                <span class="brand-name">Umer Shabbeer</span>
+                <span class="brand-sep d-none d-sm-inline mx-2">|</span>
+                <span class="brand-badge d-none d-sm-inline-block">AGENCY &amp; DEV</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="skills.html">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
                 </ul>
+                <div class="nav-actions d-flex align-items-center">
+                    <a href="index.html#contact" class="btn btn-hire-me">
+                        <i class="fas fa-sparkles me-1"></i>
+                        <span>Hire Me</span>
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
@@ -49,18 +62,17 @@
                     <div class="hero-content">
                         <div class="hero-badge" data-aos="fade-up" data-aos-delay="200">
                             <i class="fas fa-code"></i>
-                            <span>Professional Developer</span>
+                            <span>Senior Full-Stack &amp; Mobile Engineer</span>
                         </div>
                         <h1 class="hero-title" data-aos="fade-up" data-aos-delay="300">
                             My Technical <span class="highlight">Expertise</span>
                         </h1>
                         <p class="hero-description" data-aos="fade-up" data-aos-delay="400">
-                            Crafting efficient, scalable, and user-centric digital solutions with modern technologies
-                            and best practices.
+                            Crafting high-performance web systems, custom REST APIs, and production-ready cross-platform mobile apps using modern architectures and best practices.
                         </p>
                         <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
                             <div class="stat-item">
-                                <span class="stat-number">1+</span>
+                                <span class="stat-number">5+</span>
                                 <span class="stat-label">Years Experience</span>
                             </div>
                             <div class="stat-item">
@@ -68,71 +80,75 @@
                                 <span class="stat-label">Projects Completed</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-number">15+</span>
+                                <span class="stat-number">20+</span>
                                 <span class="stat-label">Technologies</span>
                             </div>
                         </div>
                         <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
                             <a href="#frontend" class="btn btn-primary">
                                 <i class="fas fa-laptop-code"></i>
-                                <span>Frontend Skills</span>
+                                <span>Frontend</span>
                             </a>
                             <a href="#backend" class="btn btn-glass">
                                 <i class="fas fa-server"></i>
-                                <span>Backend Skills</span>
+                                <span>Backend</span>
+                            </a>
+                            <a href="#mobile" class="btn btn-glass">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Mobile (Flutter)</span>
                             </a>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6" data-aos="fade-left">
                     <div class="skills-overview">
+                        <div class="skill-circle" data-percentage="92">
+                            <div class="circle-wrapper">
+                                <div class="circle-progress">
+                                    <div class="circle-inner">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span class="percentage">92%</span>
+                                    </div>
+                                </div>
+                                <div class="skill-glow"></div>
+                            </div>
+                            <span class="skill-label">Flutter &amp; Dart</span>
+                        </div>
+                        <div class="skill-circle" data-percentage="88">
+                            <div class="circle-wrapper">
+                                <div class="circle-progress">
+                                    <div class="circle-inner">
+                                        <i class="fab fa-laravel"></i>
+                                        <span class="percentage">88%</span>
+                                    </div>
+                                </div>
+                                <div class="skill-glow"></div>
+                            </div>
+                            <span class="skill-label">PHP &amp; Laravel</span>
+                        </div>
                         <div class="skill-circle" data-percentage="90">
                             <div class="circle-wrapper">
                                 <div class="circle-progress">
                                     <div class="circle-inner">
-                                        <i class="fab fa-html5"></i>
+                                        <i class="fab fa-js"></i>
                                         <span class="percentage">90%</span>
                                     </div>
                                 </div>
                                 <div class="skill-glow"></div>
                             </div>
-                            <span class="skill-label">HTML5</span>
+                            <span class="skill-label">JavaScript (ES6+)</span>
                         </div>
-                        <div class="skill-circle" data-percentage="85">
+                        <div class="skill-circle" data-percentage="88">
                             <div class="circle-wrapper">
                                 <div class="circle-progress">
                                     <div class="circle-inner">
-                                        <i class="fab fa-css3-alt"></i>
-                                        <span class="percentage">85%</span>
+                                        <i class="fas fa-fire"></i>
+                                        <span class="percentage">88%</span>
                                     </div>
                                 </div>
                                 <div class="skill-glow"></div>
                             </div>
-                            <span class="skill-label">CSS3</span>
-                        </div>
-                        <div class="skill-circle" data-percentage="80">
-                            <div class="circle-wrapper">
-                                <div class="circle-progress">
-                                    <div class="circle-inner">
-                                        <i class="fab fa-js"></i>
-                                        <span class="percentage">80%</span>
-                                    </div>
-                                </div>
-                                <div class="skill-glow"></div>
-                            </div>
-                            <span class="skill-label">JavaScript</span>
-                        </div>
-                        <div class="skill-circle" data-percentage="85">
-                            <div class="circle-wrapper">
-                                <div class="circle-progress">
-                                    <div class="circle-inner">
-                                        <i class="fab fa-php"></i>
-                                        <span class="percentage">85%</span>
-                                    </div>
-                                </div>
-                                <div class="skill-glow"></div>
-                            </div>
-                            <span class="skill-label">PHP</span>
+                            <span class="skill-label">Firebase &amp; APIs</span>
                         </div>
                     </div>
                 </div>
@@ -143,53 +159,57 @@
     <!-- Frontend Skills -->
     <section id="frontend" class="skills-section section-padding">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Frontend Development</h2>
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-code me-2"></i>User Interface Architecture</span>
+                <h2 class="section-title mt-2">Frontend Engineering</h2>
+                <p class="section-desc">Responsive, accessible, and ultra-fast user experiences built with semantic HTML5, modern CSS, and modular JavaScript.</p>
+            </div>
             <div class="row g-4">
                 <div class="col-md-4" data-aos="fade-up">
                     <div class="skill-card">
                         <div class="skill-icon">
-                            <i class="fab fa-html5 text-white"></i>
+                            <i class="fab fa-html5"></i>
                         </div>
-                        <h3>HTML5</h3>
-                        <div class="skill-progress" data-progress="90">
+                        <h3>HTML5 &amp; Semantic UI</h3>
+                        <div class="skill-progress" data-progress="95">
                             <div class="progress-bar"></div>
                         </div>
                         <ul class="skill-features">
-                            <li><i class="fas fa-check"></i> Semantic Markup</li>
-                            <li><i class="fas fa-check"></i> Accessibility</li>
-                            <li><i class="fas fa-check"></i> SEO Optimization</li>
+                            <li><i class="fas fa-check"></i> Semantic Markup &amp; SEO</li>
+                            <li><i class="fas fa-check"></i> WCAG Accessibility Compliance</li>
+                            <li><i class="fas fa-check"></i> Clean DOM &amp; Component Hierarchies</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="skill-card">
                         <div class="skill-icon">
-                            <i class="fab fa-css3-alt text-white"></i>
+                            <i class="fab fa-css3-alt"></i>
                         </div>
-                        <h3>CSS3</h3>
-                        <div class="skill-progress" data-progress="85">
+                        <h3>CSS3 &amp; Modern Frameworks</h3>
+                        <div class="skill-progress" data-progress="90">
                             <div class="progress-bar"></div>
                         </div>
                         <ul class="skill-features">
-                            <li><i class="fas fa-check"></i> Flexbox & Grid</li>
-                            <li><i class="fas fa-check"></i> Animations</li>
-                            <li><i class="fas fa-check"></i> Responsive Design</li>
+                            <li><i class="fas fa-check"></i> Flexbox, Grid &amp; CSS Variables</li>
+                            <li><i class="fas fa-check"></i> Bootstrap 5 &amp; Tailwind CSS</li>
+                            <li><i class="fas fa-check"></i> Cyber Glassmorphism &amp; Micro-animations</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="skill-card">
                         <div class="skill-icon">
-                            <i class="fab fa-js text-white"></i>
+                            <i class="fab fa-js"></i>
                         </div>
-                        <h3>JavaScript</h3>
-                        <div class="skill-progress" data-progress="80">
+                        <h3>Modern JavaScript (ES6+)</h3>
+                        <div class="skill-progress" data-progress="90">
                             <div class="progress-bar"></div>
                         </div>
                         <ul class="skill-features">
-                            <li><i class="fas fa-check"></i> ES6+ Features</li>
-                            <li><i class="fas fa-check"></i> DOM Manipulation</li>
-                            <li><i class="fas fa-check"></i> Async Programming</li>
+                            <li><i class="fas fa-check"></i> Async / Await &amp; Fetch APIs</li>
+                            <li><i class="fas fa-check"></i> High-Performance DOM Architecture</li>
+                            <li><i class="fas fa-check"></i> Modular Design Patterns &amp; State</li>
                         </ul>
                     </div>
                 </div>
@@ -198,55 +218,59 @@
     </section>
 
     <!-- Backend Skills -->
-    <section id="backend" class="skills-section section-padding bg-light">
+    <section id="backend" class="skills-section section-padding">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Backend Development</h2>
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-server me-2"></i>Server-Side Architecture</span>
+                <h2 class="section-title mt-2">Backend &amp; Database Architecture</h2>
+                <p class="section-desc">Reliable backends, relational schema designs, and production-tested API architectures designed for scale.</p>
+            </div>
             <div class="row g-4">
                 <div class="col-md-4" data-aos="fade-up">
                     <div class="skill-card">
                         <div class="skill-icon">
-                            <i class="fab fa-php text-white"></i>
+                            <i class="fab fa-php"></i>
                         </div>
-                        <h3>PHP</h3>
-                        <div class="skill-progress" data-progress="85">
+                        <h3>PHP 8+ Engineering</h3>
+                        <div class="skill-progress" data-progress="90">
                             <div class="progress-bar"></div>
                         </div>
                         <ul class="skill-features">
-                            <li><i class="fas fa-check"></i> OOP Concepts</li>
-                            <li><i class="fas fa-check"></i> MVC Pattern</li>
-                            <li><i class="fas fa-check"></i> API Development</li>
+                            <li><i class="fas fa-check"></i> Object-Oriented Programming (OOP)</li>
+                            <li><i class="fas fa-check"></i> Secure Request Handling &amp; Sanitization</li>
+                            <li><i class="fas fa-check"></i> Custom RESTful API Endpoints</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="skill-card">
                         <div class="skill-icon">
-                            <i class="fab fa-laravel text-white"></i>
+                            <i class="fab fa-laravel"></i>
                         </div>
-                        <h3>Laravel</h3>
-                        <div class="skill-progress" data-progress="80">
+                        <h3>Laravel Framework</h3>
+                        <div class="skill-progress" data-progress="88">
                             <div class="progress-bar"></div>
                         </div>
                         <ul class="skill-features">
-                            <li><i class="fas fa-check"></i> Eloquent ORM</li>
-                            <li><i class="fas fa-check"></i> Authentication</li>
-                            <li><i class="fas fa-check"></i> RESTful APIs</li>
+                            <li><i class="fas fa-check"></i> Eloquent ORM &amp; Migrations</li>
+                            <li><i class="fas fa-check"></i> Sanctum Token Authentication</li>
+                            <li><i class="fas fa-check"></i> Middleware, Routing &amp; Queues</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="skill-card">
                         <div class="skill-icon">
-                            <i class="fas fa-database text-white"></i>
+                            <i class="fas fa-database"></i>
                         </div>
-                        <h3>MySQL</h3>
-                        <div class="skill-progress" data-progress="75">
+                        <h3>MySQL Database</h3>
+                        <div class="skill-progress" data-progress="85">
                             <div class="progress-bar"></div>
                         </div>
                         <ul class="skill-features">
-                            <li><i class="fas fa-check"></i> Database Design</li>
-                            <li><i class="fas fa-check"></i> Query Optimization</li>
-                            <li><i class="fas fa-check"></i> Data Modeling</li>
+                            <li><i class="fas fa-check"></i> Relational Database Schema Design</li>
+                            <li><i class="fas fa-check"></i> Indexed Queries &amp; Optimization</li>
+                            <li><i class="fas fa-check"></i> ACID Compliance &amp; Foreign Keys</li>
                         </ul>
                     </div>
                 </div>
@@ -254,10 +278,99 @@
         </div>
     </section>
 
-    <!-- Additional Skills -->
+    <!-- Mobile App Development (Flutter) -->
+    <section id="mobile" class="skills-section section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-mobile-alt me-2"></i>Native-Feel Cross-Platform</span>
+                <h2 class="section-title mt-2">Mobile Application Development (Flutter)</h2>
+                <p class="section-desc">Single-codebase iOS and Android apps powered by Dart, responsive layouts, and cloud synchronization.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Flutter &amp; Dart</h3>
+                        <div class="skill-progress" data-progress="92">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <ul class="skill-features">
+                            <li><i class="fas fa-check"></i> Cross-Platform iOS &amp; Android</li>
+                            <li><i class="fas fa-check"></i> Bloc &amp; Provider State Management</li>
+                            <li><i class="fas fa-check"></i> 60 FPS Native Performance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3>Firebase Ecosystem</h3>
+                        <div class="skill-progress" data-progress="88">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <ul class="skill-features">
+                            <li><i class="fas fa-check"></i> Cloud Firestore &amp; Auth</li>
+                            <li><i class="fas fa-check"></i> Push Notifications (FCM)</li>
+                            <li><i class="fas fa-check"></i> Cloud Storage &amp; Security Rules</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h3>Mobile APIs &amp; Gateways</h3>
+                        <div class="skill-progress" data-progress="90">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <ul class="skill-features">
+                            <li><i class="fas fa-check"></i> Stripe &amp; Payment Gateway Integrations</li>
+                            <li><i class="fas fa-check"></i> REST API Serialization &amp; JSON</li>
+                            <li><i class="fas fa-check"></i> Offline Caching with SQLite &amp; Hive</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Tech Stack Pills Showcase -->
+    <section class="tech-pills-section section-padding">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-layer-group me-2"></i>Complete Production Stack</span>
+                <h2 class="section-title mt-2">Core Tech Stack Pills</h2>
+                <p class="section-desc">The modern frameworks, languages, and tools leveraged across full-stack and mobile client deliverables</p>
+            </div>
+            <div class="tech-pills-grid" data-aos="fade-up" data-aos-delay="100">
+                <div class="tech-pill"><i class="fas fa-mobile-alt text-cyan"></i> <span>Flutter</span></div>
+                <div class="tech-pill"><i class="fas fa-bullseye text-cyan"></i> <span>Dart</span></div>
+                <div class="tech-pill"><i class="fab fa-php text-cyan"></i> <span>PHP 8+</span></div>
+                <div class="tech-pill"><i class="fab fa-laravel text-cyan"></i> <span>Laravel</span></div>
+                <div class="tech-pill"><i class="fas fa-database text-cyan"></i> <span>MySQL</span></div>
+                <div class="tech-pill"><i class="fab fa-js text-cyan"></i> <span>JavaScript</span></div>
+                <div class="tech-pill"><i class="fas fa-fire text-cyan"></i> <span>Firebase Cloud</span></div>
+                <div class="tech-pill"><i class="fas fa-plug text-cyan"></i> <span>RESTful APIs</span></div>
+                <div class="tech-pill"><i class="fab fa-bootstrap text-cyan"></i> <span>Bootstrap 5</span></div>
+                <div class="tech-pill"><i class="fab fa-git-alt text-cyan"></i> <span>Git &amp; GitHub</span></div>
+                <div class="tech-pill"><i class="fas fa-credit-card text-cyan"></i> <span>Stripe Payments</span></div>
+                <div class="tech-pill"><i class="fas fa-cubes text-cyan"></i> <span>Bloc &amp; Provider</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Tools & Workflow -->
     <section class="skills-section section-padding">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Additional Skills</h2>
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-tools me-2"></i>Engineering Workflow</span>
+                <h2 class="section-title mt-2">Tooling &amp; Infrastructure</h2>
+            </div>
             <div class="row g-4">
                 <div class="col-lg-3 col-md-6" data-aos="fade-up">
                     <div class="tool-card">
@@ -265,7 +378,7 @@
                             <i class="fab fa-git-alt"></i>
                         </div>
                         <h4>Version Control</h4>
-                        <p>Git, GitHub</p>
+                        <p>Git, GitHub, Branching &amp; PRs</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
@@ -274,7 +387,7 @@
                             <i class="fas fa-mobile-alt"></i>
                         </div>
                         <h4>Responsive Design</h4>
-                        <p>Mobile-First Approach</p>
+                        <p>Mobile-First &amp; Cross-Browser</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
@@ -282,8 +395,8 @@
                         <div class="tool-icon">
                             <i class="fas fa-code-branch"></i>
                         </div>
-                        <h4>API Development</h4>
-                        <p>RESTful Services</p>
+                        <h4>API Testing</h4>
+                        <p>Postman, Thunder Client &amp; JSON</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
@@ -291,8 +404,8 @@
                         <div class="tool-icon">
                             <i class="fas fa-terminal"></i>
                         </div>
-                        <h4>Command Line</h4>
-                        <p>Shell Scripting</p>
+                        <h4>Deployment &amp; Cloud</h4>
+                        <p>cPanel, Netlify &amp; Linux CLI</p>
                     </div>
                 </div>
             </div>
@@ -308,20 +421,20 @@
                         <div class="footer-info">
                             <h3>Umer Shabbeer</h3>
                             <p>
-                                Full Stack Developer specializing in creating modern and responsive web applications.
+                                Full-Stack Web &amp; Cross-Platform Mobile App Developer specializing in scalable business systems, custom REST APIs, and high-conversion client solutions.
                             </p>
                             <div class="social-links">
-                                <a href="https://github.com/shabbeerumer" target="_blank" title="GitHub"><i
+                                <a href="https://github.com/shabbeerumer" target="_blank" rel="noopener noreferrer" title="GitHub"><i
                                         class="fab fa-github"></i></a>
-                                <a href="https://linkedin.com/in/umer-shabbeer" target="_blank" title="LinkedIn"><i
+                                <a href="https://linkedin.com/in/umer-shabbeer" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i
                                         class="fab fa-linkedin"></i></a>
-                                <a href="https://www.youtube.com/channel/UCzLML7a12p-lWg_HcZofNvw" target="_blank"
+                                <a href="https://www.youtube.com/channel/UCzLML7a12p-lWg_HcZofNvw" target="_blank" rel="noopener noreferrer"
                                     title="YouTube"><i class="fab fa-youtube"></i></a>
-                                <a href="https://instagram.com/codewithus_dev/?next=/" target="_blank"
+                                <a href="https://instagram.com/codewithus_dev/?next=/" target="_blank" rel="noopener noreferrer"
                                     title="Instagram"><i class="fab fa-instagram"></i></a>
-                                <a href="https://facebook.com/profile.php?id=61569340200996" target="_blank"
+                                <a href="https://facebook.com/profile.php?id=61569340200996" target="_blank" rel="noopener noreferrer"
                                     title="Facebook"><i class="fab fa-facebook"></i></a>
-                                <a href="https://wa.me/923433622516" target="_blank" title="WhatsApp"><i
+                                <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i
                                         class="fab fa-whatsapp"></i></a>
                             </div>
                         </div>
@@ -331,35 +444,36 @@
                             <h4>Quick Links</h4>
                             <ul>
                                 <li><a href="index.html#home">Home</a></li>
-                                <li><a href="index.html#about">About</a></li>
-                                <li><a href="index.html#skills">Skills</a></li>
+                                <li><a href="index.html#services">Services</a></li>
                                 <li><a href="index.html#projects">Projects</a></li>
+                                <li><a href="index.html#skills">Skills</a></li>
+                                <li><a href="index.html#about">About</a></li>
+                                <li><a href="index.html#experience">Experience</a></li>
+                                <li><a href="index.html#contact">Contact</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-lg-2 col-6">
                         <div class="footer-links">
-                            <h4>Services</h4>
+                            <h4>Solutions</h4>
                             <ul>
-                                <li><a href="#">Web Design</a></li>
-                                <li><a href="#">Web Development</a></li>
-                                <li><a href="#">API Development</a></li>
-                                <li><a href="#">Database Design</a></li>
+                                <li><a href="index.html#services">Web Engineering</a></li>
+                                <li><a href="index.html#services">Flutter Mobile Apps</a></li>
+                                <li><a href="index.html#services">RESTful APIs</a></li>
+                                <li><a href="index.html#services">E-Commerce Platforms</a></li>
                             </ul>
                         </div>
                     </div>
                     <div class="col-lg-4">
                         <div class="footer-newsletter">
-                            <h4>Newsletter</h4>
-                            <p>Subscribe to get updates about my latest work and tech articles</p>
-                            <form class="newsletter-form">
-                                <div class="input-group">
-                                    <input type="email" class="form-control" placeholder="Enter your email">
-                                    <button class="btn btn-primary" type="submit">
-                                        <i class="fas fa-paper-plane"></i>
-                                    </button>
-                                </div>
-                            </form>
+                            <h4>Client Inquiries</h4>
+                            <p>Direct availability for contracts, enterprise features, or consultation:</p>
+                            <a href="https://wa.me/923433622516" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cyan w-100 mb-2">
+                                <i class="fab fa-whatsapp me-2"></i>+92 343 3622516
+                            </a>
+                            <a href="mailto:shabbeerumer@gmail.com" class="btn btn-outline-cyan w-100">
+                                <i class="fas fa-envelope me-2"></i>shabbeerumer@gmail.com
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -367,15 +481,19 @@
         </div>
         <div class="footer-bottom">
             <div class="container">
-                <div class="copyright">
-                    &copy; 2024 <strong>Umer Shabbeer</strong>. All Rights Reserved
-                </div>
-                <div class="credits">
-                    Designed with <i class="fas fa-heart"></i> by <a href="#">Umer Shabbeer</a>
+                <div class="copyright text-center">
+                    &copy; 2026 <strong>Umer Shabbeer</strong>. All Rights Reserved.
                 </div>
             </div>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp Action Button -->
+    <a href="https://wa.me/923433622516" class="whatsapp-fab" target="_blank" rel="noopener noreferrer"
+        aria-label="Direct WhatsApp Chat with Umer Shabbeer" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="fab-pulse"></span>
+    </a>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

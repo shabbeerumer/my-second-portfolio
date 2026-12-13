@@ -1,7 +1,7 @@
 // Initialize AOS
 AOS.init({
     duration: 800,
-    offset: 100,
+    offset: 50,
     once: true
 });
 
@@ -9,41 +9,44 @@ AOS.init({
 const animateCircularProgress = () => {
     const circles = document.querySelectorAll('.skill-circle');
 
-    // Check for mobile view - create more granular breakpoints
-    const isMobile = window.innerWidth <= 768;
-    const isSmallMobile = window.innerWidth <= 480;
-    const isVerySmallMobile = window.innerWidth <= 350;
-
-    // Determine appropriate radius based on screen size
+    // Granular responsive sizing
+    const width = window.innerWidth;
     let circleRadius, svgSize, strokeWidth;
 
-    if (isVerySmallMobile) {
-        circleRadius = 30;
+    if (width <= 360) {
+        circleRadius = 28;
         svgSize = 70;
         strokeWidth = 4;
-    } else if (isSmallMobile) {
-        circleRadius = 35;
+    } else if (width <= 480) {
+        circleRadius = 32;
         svgSize = 80;
         strokeWidth = 5;
-    } else if (isMobile) {
-        circleRadius = 40;
-        svgSize = 90;
+    } else if (width <= 768) {
+        circleRadius = 38;
+        svgSize = 95;
+        strokeWidth = 6;
+    } else if (width <= 991) {
+        circleRadius = 42;
+        svgSize = 105;
         strokeWidth = 6;
     } else {
-        circleRadius = 50;
+        circleRadius = 48;
         svgSize = 120;
-        strokeWidth = 8;
+        strokeWidth = 7;
     }
 
     circles.forEach(circle => {
-        const percentage = circle.getAttribute('data-percentage');
+        const percentage = parseFloat(circle.getAttribute('data-percentage')) || 0;
         const circumference = 2 * Math.PI * circleRadius;
         const offset = circumference - (percentage / 100) * circumference;
 
-        // Create SVG circle if it doesn't exist
-        if (!circle.querySelector('svg')) {
-            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        // Check if SVG circle exists
+        let svg = circle.querySelector('svg');
+        let path;
+
+        if (!svg) {
+            svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            path = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
 
             const centerPoint = svgSize / 2;
 
@@ -54,36 +57,44 @@ const animateCircularProgress = () => {
             svg.style.left = '0';
             svg.style.transform = 'rotate(-90deg)';
             svg.style.zIndex = '2';
+            svg.style.pointerEvents = 'none';
 
             path.setAttribute('cx', centerPoint);
             path.setAttribute('cy', centerPoint);
             path.setAttribute('r', circleRadius);
             path.setAttribute('fill', 'none');
-            path.setAttribute('stroke', 'white');
+            path.setAttribute('stroke', '#00f2fe');
             path.setAttribute('stroke-width', strokeWidth);
+            path.setAttribute('stroke-linecap', 'round');
             path.style.strokeDasharray = circumference;
             path.style.strokeDashoffset = circumference;
-            path.style.transition = 'stroke-dashoffset 1s ease';
+            path.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            path.style.filter = 'drop-shadow(0 0 6px rgba(0, 242, 254, 0.7))';
 
             svg.appendChild(path);
-            circle.querySelector('.circle-progress').appendChild(svg);
+            const progressContainer = circle.querySelector('.circle-progress');
+            if (progressContainer) {
+                progressContainer.appendChild(svg);
+            }
 
-            // Trigger animation
+            // Animate stroke offset
             setTimeout(() => {
                 path.style.strokeDashoffset = offset;
-            }, 100);
+            }, 120);
+        } else {
+            path = svg.querySelector('circle');
+            if (path) {
+                path.style.strokeDashoffset = offset;
+            }
         }
     });
 };
 
 // Handle resize events for responsive behavior
 const handleResize = () => {
-    // Remove existing SVGs
     document.querySelectorAll('.circle-progress svg').forEach(svg => {
         svg.remove();
     });
-
-    // Re-initialize with correct sizes
     animateCircularProgress();
 };
 
@@ -92,139 +103,85 @@ const animateProgressBars = () => {
     const progressBars = document.querySelectorAll('.skill-progress');
 
     progressBars.forEach(container => {
-        const progress = container.getAttribute('data-progress');
+        const progress = parseFloat(container.getAttribute('data-progress')) || 0;
         const bar = container.querySelector('.progress-bar');
-
-        bar.style.transform = `scaleX(${progress / 100})`;
+        if (bar) {
+            bar.style.transform = `scaleX(${progress / 100})`;
+        }
     });
 };
 
-// Scroll Animation for Progress Bars
+// Scroll Observer for Progress Bars & Circles
 const observeProgress = () => {
+    if (!('IntersectionObserver' in window)) {
+        animateProgressBars();
+        animateCircularProgress();
+        return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                if (entry.target.classList.contains('skill-progress')) {
+                if (entry.target.classList.contains('skill-progress') || entry.target.querySelector('.skill-progress')) {
                     animateProgressBars();
-                } else if (entry.target.classList.contains('skills-overview')) {
+                }
+                if (entry.target.classList.contains('skills-overview') || entry.target.closest('.skills-hero')) {
                     animateCircularProgress();
                 }
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.2 });
 
-    document.querySelectorAll('.skill-progress, .skills-overview').forEach(element => {
+    document.querySelectorAll('.skill-card, .skills-overview, .skills-hero').forEach(element => {
         observer.observe(element);
     });
 };
 
-// Skill Card Hover Effect
-const initSkillCards = () => {
-    const cards = document.querySelectorAll('.skill-card');
-
-    // Only apply hover effects on non-touch devices
-    if (!('ontouchstart' in window)) {
-        cards.forEach(card => {
-            const icon = card.querySelector('.skill-icon');
-
-            card.addEventListener('mouseenter', () => {
-                icon.style.transform = 'rotateY(180deg)';
-            });
-
-            card.addEventListener('mouseleave', () => {
-                icon.style.transform = 'rotateY(0)';
-            });
-        });
-    }
-};
-
-// Tool Card Animation
-const initToolCards = () => {
-    const cards = document.querySelectorAll('.tool-card');
-
-    // Only apply hover effects on non-touch devices
-    if (!('ontouchstart' in window)) {
-        cards.forEach(card => {
-            const icon = card.querySelector('.tool-icon');
-
-            card.addEventListener('mouseenter', () => {
-                icon.style.transform = 'rotateY(180deg) scale(1.1)';
-            });
-
-            card.addEventListener('mouseleave', () => {
-                icon.style.transform = 'rotateY(0) scale(1)';
-            });
-        });
-    }
-};
-
-// Smooth Scrolling
+// Smooth In-Page Scrolling
 const initSmoothScroll = () => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                // Close mobile menu if open
-                const navbarCollapse = document.querySelector('.navbar-collapse');
-                if (navbarCollapse && navbarCollapse.classList.contains('show')) {
-                    document.querySelector('.navbar-toggler').click();
+            const href = this.getAttribute('href');
+            if (!href || href === '#' || href === '#!') return;
+
+            try {
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+
+                    // Close mobile navbar dropdown if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                        const toggler = document.querySelector('.navbar-toggler');
+                        if (toggler) toggler.click();
+                    }
+
+                    const navbarHeight = document.querySelector('.modern-navbar')?.offsetHeight || 75;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
                 }
-
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+            } catch (err) {
+                // If selector is invalid, fallback to normal browser behavior
             }
         });
     });
 };
 
-// Parallax Effect for Hero Section
-const initParallax = () => {
-    // Only apply parallax on non-mobile devices for performance
-    if (window.innerWidth > 768) {
-        const hero = document.querySelector('.skills-hero');
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
-        });
-    }
-};
-
-// Reveal Animation on Scroll
-const initRevealAnimation = () => {
-    const reveals = document.querySelectorAll('.reveal');
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, { threshold: 0.1 });
-
-    reveals.forEach(element => revealObserver.observe(element));
-};
-
-// Initialize all animations and interactions
+// Initialize on DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
-    // Initial animation
     animateCircularProgress();
+    setTimeout(animateProgressBars, 300);
     observeProgress();
-    initSkillCards();
-    initToolCards();
     initSmoothScroll();
-    initParallax();
-    initRevealAnimation();
 
-    // Handle window resize for responsiveness
+    let resizeTimer;
     window.addEventListener('resize', () => {
-        // Debounce resize events
-        clearTimeout(window.resizeTimer);
-        window.resizeTimer = setTimeout(() => {
-            handleResize();
-        }, 250);
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(handleResize, 200);
     });
-}); 
+});

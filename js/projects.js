@@ -152,44 +152,61 @@ function initMasonry() {
 
 // Project Filters
 function initProjectFilters() {
-    const filterButtons = document.querySelectorAll('.filter-button');
+    const filterButtons = document.querySelectorAll('.filter-button, .filter-btn');
     const projectItems = document.querySelectorAll('.project-item');
 
     if (!filterButtons.length) return;
 
     filterButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            const filterValue = this.getAttribute('data-filter') || '*';
+            const cleanSelector = (filterValue === '*' || filterValue === 'all') ? '*' : filterValue.replace(/^\./, '');
 
-            // Add active class to clicked button
-            this.classList.add('active');
+            // Sync active class across both filter groups (hero & grid)
+            filterButtons.forEach(btn => {
+                const btnVal = btn.getAttribute('data-filter');
+                if (btnVal === filterValue) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
 
-            const filterValue = this.getAttribute('data-filter');
+            // Smoothly scroll to grid if filter was clicked from hero
+            if (this.classList.contains('filter-btn')) {
+                const gridSection = document.querySelector('.project-grid');
+                if (gridSection) {
+                    gridSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
 
-            // Filter projects
+            // Filter projects with staggered entrance animation
             projectItems.forEach((item, index) => {
-                item.style.opacity = 0;
+                item.style.opacity = '0';
                 item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
 
                 setTimeout(() => {
-                if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                    const matches = (cleanSelector === '*') || item.classList.contains(cleanSelector);
+                    if (matches) {
                         item.style.display = 'block';
                         setTimeout(() => {
-                            item.style.opacity = 1;
+                            item.style.opacity = '1';
                             item.style.transform = 'translateY(0)';
-                        }, 50 * index);
-                } else {
+                        }, 40 * (index % 6));
+                    } else {
                         item.style.display = 'none';
                     }
-                    }, 300);
+                }, 220);
             });
         });
     });
 
-    // Set default filter
-    if (filterButtons.length > 0) {
-        filterButtons[0].click();
+    // Set default filter if needed
+    const defaultBtn = document.querySelector('.filter-button.active, .filter-btn.active');
+    if (defaultBtn) {
+        defaultBtn.click();
     }
 }
 
@@ -263,7 +280,7 @@ function init3DCardEffects() {
             // Move image slightly to enhance 3D effect
             const imageX = (x / rect.width - 0.5) * -10;
             const imageY = (y / rect.height - 0.5) * -10;
-            const image = card.querySelector('.project-image img');
+            const image = card.querySelector('.project-img-wrapper img, .project-image img');
             if (image) {
                 image.style.transform = `translateX(${imageX}px) translateY(${imageY}px) scale(1.1)`;
             }
@@ -274,7 +291,7 @@ function init3DCardEffects() {
             card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
             card.style.background = 'rgba(255, 255, 255, 0.05)';
 
-            const image = card.querySelector('.project-image img');
+            const image = card.querySelector('.project-img-wrapper img, .project-image img');
             if (image) {
                 image.style.transform = 'translateX(0) translateY(0) scale(1)';
             }
@@ -315,25 +332,6 @@ function enhanceFilterButtons() {
 
         button.addEventListener('mouseleave', () => {
             button.style.boxShadow = '';
-        });
-
-        // Click ripple effect
-        button.addEventListener('click', e => {
-            const ripple = document.createElement('span');
-            ripple.classList.add('ripple-effect');
-
-            const rect = button.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-
-            ripple.style.width = ripple.style.height = `${size}px`;
-            ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
-            ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
-
-            button.appendChild(ripple);
-
-            setTimeout(() => {
-                ripple.remove();
-            }, 600);
         });
     });
 }
